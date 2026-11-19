@@ -223,10 +223,27 @@ namespace MediaBrowser.MediaEncoding.Subtitles
                 var outputPath = GetSubtitleCachePath(mediaSource, subtitleStream.Index, "." + outputFileExtension)
                     ?? throw new ResourceNotFoundException($"MediaSource {mediaSource.Id} has no subtitle cache (non-GUID Id, e.g. Live TV stream).");
 
-                // Failed batch extraction can leave stale cache files behind.
+                // Failed batch extraction can leave stale cache files behind;
+                // retry the extraction once before giving up on playback.
                 if (!IsCachedSubtitleFresh(outputPath, mediaSource, subtitleStream))
                 {
-                    throw new ResourceNotFoundException($"Subtitle extraction did not produce a current cache for stream {subtitleStream.Index} of MediaSource {mediaSource.Id}.");
+                    try
+                    {
+                        _fileSystem.DeleteFile(outputPath);
+                    }
+                    catch (FileNotFoundException)
+                    {
+                    }
+                    catch (IOException)
+                    {
+                    }
+
+                    await ExtractAllExtractableSubtitles(mediaSource, cancellationToken).ConfigureAwait(false);
+
+                    if (!IsCachedSubtitleFresh(outputPath, mediaSource, subtitleStream))
+                    {
+                        throw new ResourceNotFoundException($"Subtitle extraction did not produce a current cache for stream {subtitleStream.Index} of MediaSource {mediaSource.Id}.");
+                    }
                 }
 
                 return new SubtitleInfo()

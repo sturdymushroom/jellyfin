@@ -27,7 +27,10 @@ public sealed partial class BaseItemRepository
     public IQueryable<BaseItemEntity> PrepareItemQuery(JellyfinDbContext context, InternalItemsQuery filter)
     {
         IQueryable<BaseItemEntity> dbQuery = context.BaseItems.AsNoTracking();
-        dbQuery = dbQuery.AsSingleQuery();
+
+        // Split queries keep the broad image/user-data/linked-child includes from
+        // producing one giant row cross-product per item list page.
+        dbQuery = dbQuery.AsSplitQuery();
 
         return dbQuery;
     }

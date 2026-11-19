@@ -483,7 +483,13 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
             IODefaults.FileStreamBufferSize,
             FileOptions.Asynchronous);
 
-        await JsonSerializer.SerializeAsync(logStream, state.MediaSource, cancellationToken: cancellationTokenSource.Token).ConfigureAwait(false);
+        // Debug detail (full MediaSource JSON) only at Debug level; the command
+        // line is always recorded.
+        if (_logger.IsEnabled(LogLevel.Debug))
+        {
+            await JsonSerializer.SerializeAsync(logStream, state.MediaSource, cancellationToken: cancellationTokenSource.Token).ConfigureAwait(false);
+        }
+
         var commandLineLogMessageBytes = Encoding.UTF8.GetBytes(
             Environment.NewLine
             + Environment.NewLine
@@ -525,11 +531,39 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
 
         if (state.IsInputVideo && transcodingJob.Type == TranscodingJobType.Progressive && !transcodingJob.HasExited)
         {
-            await Task.Delay(1000, cancellationTokenSource.Token).ConfigureAwait(false);
+            // Wait until ffmpeg has actually flushed the first chunk instead of
+            // a fixed 1-2.5 s sleep; poll file growth, capped, so direct-stream
+            // starts aren't taxed with a player-visible hangup.
+            var lastLen = TryGetLength(ffmpegTargetFile);
+            var stable = 0;
+            var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+            while (!transcodingJob.HasExited && DateTime.UtcNow < deadline)
+            {
+                await Task.Delay(100, cancellationTokenSource.Token).ConfigureAwait(false);
+                var len = TryGetLength(ffmpegTargetFile);
+                if (len <= lastLen)
+                {
+                    stable++;
+                    if (stable >= 4 && lastLen > 0)
+                    {
+                        // Growth finished with real bytes on disk.
+                        break;
+                    }
+                }
+                else
+                {
+                    stable = 0;
+                    lastLen = len;
+                    if (lastLen >= 1)
+                    {
+                        break;
+                    }
+                }
+            }
 
             if (state.ReadInputAtNativeFramerate && !transcodingJob.HasExited)
             {
-                await Task.Delay(1500, cancellationTokenSource.Token).ConfigureAwait(false);
+                await Task.Delay(500, cancellationTokenSource.Token).ConfigureAwait(false);
             }
         }
 
@@ -675,12 +709,43 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
     /// </summary>
     private const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
 
+    private static long TryGetLength(string path)
+    {
+        try
+        {
+            var fi = new FileInfo(path);
+            return fi.Exists ? fi.Length : 0;
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
     private static bool PxIsCompleteHlsVod(string playlistPath)
     {
         try
         {
-            return File.Exists(playlistPath)
-                && File.ReadAllText(playlistPath).Contains("#EXT-X-ENDLIST", StringComparison.OrdinalIgnoreCase);
+            // A sidecar existing means the VOD was marked complete.
+            if (File.Exists(playlistPath + ".pxvod"))
+            {
+                return true;
+            }
+
+            // Cheap tail check — ENDLIST is the last playlist tag; avoid reading
+            // entire (potentially large) playlists on teardown paths.
+            if (!File.Exists(playlistPath))
+            {
+                return false;
+            }
+
+            using var fs = new FileStream(playlistPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            var tailLen = Math.Min(fs.Length, 1024);
+            fs.Seek(-tailLen, SeekOrigin.End);
+            var buf = new byte[tailLen];
+            var read = fs.ReadAtLeast(buf, (int)tailLen, throwOnEndOfStream: false);
+            return System.Text.Encoding.Latin1.GetString(buf, 0, read)
+                .Contains("#EXT-X-ENDLIST", StringComparison.OrdinalIgnoreCase);
         }
         catch (Exception)
         {
@@ -701,8 +766,42 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
         return gb * 1024L * 1024L * 1024L;
     }
 
+    private static long PxVodContentSize(string playlistPath)
+    {
+        var size = File.Exists(playlistPath) ? new FileInfo(playlistPath).Length : 0;
+        var dir = new DirectoryInfo(playlistPath[..^".m3u8".Length]);
+        if (dir.Exists)
+        {
+            foreach (var f in dir.EnumerateFiles("*", SearchOption.AllDirectories))
+            {
+                try
+                {
+                    size += f.Length;
+                }
+                catch
+                {
+                    // best-effort accounting
+                }
+            }
+        }
+
+        return size;
+    }
+
     private static long PxVodSize(string side)
     {
+        // New sidecars store "ticks|size" — reuse the recorded size when present
+        // so cap enforcement never walks the tree. Legacy sidecars (ticks only)
+        // fall back to a filesystem walk.
+        var content = File.ReadAllText(side).TrimEnd('\r', '\n');
+        var sep = content.LastIndexOf('|');
+        if (sep >= 0
+            && long.TryParse(content[(sep + 1)..], NumberStyles.None, CultureInfo.InvariantCulture, out var recorded)
+            && recorded > 0)
+        {
+            return recorded;
+        }
+
         var baseName = side[..^".pxvod".Length];
         var size = File.Exists(baseName + ".m3u8") ? new FileInfo(baseName + ".m3u8").Length : 0;
         var dir = new DirectoryInfo(baseName);
@@ -734,6 +833,7 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
                 return;
             }
 
+            var justSize = PxVodSize(justSidecar);
             var dirs = Directory.GetDirectories(Path.GetDirectoryName(justSidecar)!, "*.pxvod", SearchOption.AllDirectories);
             var items = new List<(string Sidecar, long Size, DateTime Time)>();
             foreach (var d in dirs)
@@ -757,7 +857,7 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
             var total = items.Sum(i => i.Size);
             foreach (var i in items.OrderBy(i => i.Time))
             {
-                if (total + PxVodSize(justSidecar) <= budget)
+                if (total + justSize <= budget)
                 {
                     break;
                 }
@@ -798,11 +898,15 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
                 return;
             }
 
+            // New sidecar format: "ticks|size" so cap enforcement reads sizes
+            // without walking the filesystem.
             File.WriteAllText(
                 path + ".pxvod",
-                runTimeTicks.ToString(CultureInfo.InvariantCulture));
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"{runTimeTicks}|{PxVodContentSize(path)}"));
             _logger.LogInformation("PXcache: marked completed HLS VOD for reuse: {Path}", path);
-            PxEnforceCacheCap(path + ".pxvod");
+            _ = Task.Run(() => PxEnforceCacheCap(path + ".pxvod"));
         }
         catch (Exception ex)
         {
@@ -868,13 +972,46 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
     private void DeleteEncodedMediaCache()
     {
         var path = _serverConfigurationManager.GetTranscodePath();
+        var logPath = _serverConfigurationManager.ApplicationPaths.LogDirectoryPath;
         if (!Directory.Exists(path))
         {
             return;
         }
 
+        var cutoff = DateTime.UtcNow - TimeSpan.FromDays(7);
         foreach (var file in _fileSystem.GetFilePaths(path, true))
         {
+            // PXcache: preserved VODs survive restarts — skip sidecars, their
+            // playlists, and any file inside a preserved segment directory.
+            if (file.EndsWith(".pxvod", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            try
+            {
+                var relative = file[path.Length..].TrimStart(Path.DirectorySeparatorChar);
+                var skip = false;
+                for (var dir = Path.GetDirectoryName(Path.Combine(path, relative))!; dir!.Length > path.Length && dir.StartsWith(path, StringComparison.Ordinal); dir = Path.GetDirectoryName(dir))
+                {
+                    if (File.Exists(dir + ".pxvod"))
+                    {
+                        skip = true;
+                        break;
+                    }
+                }
+
+                if (skip || File.Exists(file + ".pxvod"))
+                {
+                    continue;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogDebug(ex, "PXcache: skipping preserved file check for {Path}", file);
+                continue;
+            }
+
             try
             {
                 _fileSystem.DeleteFile(file);
@@ -883,6 +1020,35 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
             {
                 _logger.LogError(ex, "Error deleting encoded media cache file {Path}", path);
             }
+        }
+
+        // Retain at most 7 days of ffmpeg per-run logs, but never while they sit
+        // inside the transcode path (the wipe above owns that tree).
+        if (string.Equals(Path.GetFullPath(logPath), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        try
+        {
+            foreach (var log in Directory.EnumerateFiles(logPath, "FFmpeg.*.log"))
+            {
+                if (File.GetLastWriteTimeUtc(log) < cutoff)
+                {
+                    try
+                    {
+                        File.Delete(log);
+                    }
+                    catch
+                    {
+                        // best-effort retention
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "ffmpeg log retention skipped");
         }
     }
 

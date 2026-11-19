@@ -59,6 +59,8 @@ namespace MediaBrowser.Controller.MediaEncoding
             }
         }
 
+        private static readonly string[] ProgressMarkers = { "time=", "fps=", "speed=", "progress=end" };
+
         private void ParseLogLine(string line, EncodingJobInfo state)
         {
             float? framerate = null;
@@ -66,6 +68,23 @@ namespace MediaBrowser.Controller.MediaEncoding
             TimeSpan? transcodingPosition = null;
             long? bytesTranscoded = null;
             int? bitRate = null;
+
+            // Progress lines are the only ones worth parsing; skip the noise
+            // (banner, headers, warnings) before any allocation-heavy work.
+            var isProgress = false;
+            foreach (var marker in ProgressMarkers)
+            {
+                if (line.Contains(marker, StringComparison.Ordinal))
+                {
+                    isProgress = true;
+                    break;
+                }
+            }
+
+            if (!isProgress)
+            {
+                return;
+            }
 
             var parts = line.Split(' ');
 

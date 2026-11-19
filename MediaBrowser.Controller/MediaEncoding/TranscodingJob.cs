@@ -311,11 +311,23 @@ public sealed class TranscodingJob : IDisposable
 
                     process!.StandardInput.WriteLine("q");
 
-                    // Need to wait because killing is asynchronous.
-                    if (!process.WaitForExit(5000))
+                    // Need to wait because killing is asynchronous. Keep the
+                    // soft-exit window short (block on a threadpool thread), then
+                    // make the hard kill a full-tree kill and reap it so the
+                    // Exited handler's exit-code read cannot race Dispose.
+                    if (!process.WaitForExit(2000))
                     {
                         _logger.LogInformation("Killing FFmpeg process for {Path}", Path);
-                        process.Kill();
+                        try
+                        {
+                            process.Kill(entireProcessTree: true);
+                        }
+                        catch (InvalidOperationException)
+                        {
+                            // already gone
+                        }
+
+                        process.WaitForExit(1000);
                     }
                 }
                 catch (InvalidOperationException)

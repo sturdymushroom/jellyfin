@@ -449,7 +449,29 @@ namespace MediaBrowser.Controller.Entities
             IUserDataManager userDataManager,
             ILibraryManager libraryManager)
         {
-            var filtered = items.Where(i => Filter(i, user, query, userDataManager, libraryManager));
+            // Resolve studio/genre id filters to names once per query instead of
+            // one library lookup per id per candidate item.
+            var studioNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var id in query.StudioIds)
+            {
+                var studio = libraryManager.GetItemById(id);
+                if (studio is not null)
+                {
+                    studioNames.Add(studio.Name);
+                }
+            }
+
+            var genreNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var id in query.GenreIds)
+            {
+                var genre = libraryManager.GetItemById(id);
+                if (genre is not null)
+                {
+                    genreNames.Add(genre.Name);
+                }
+            }
+
+            var filtered = items.Where(i => Filter(i, user, query, userDataManager, studioNames, genreNames));
 
             if (query.IsPlayed.HasValue && user is not null)
             {
@@ -529,7 +551,8 @@ namespace MediaBrowser.Controller.Entities
             User user,
             InternalItemsQuery query,
             IUserDataManager userDataManager,
-            ILibraryManager libraryManager)
+            HashSet<string> studioNames,
+            HashSet<string> genreNames)
         {
             if (!string.IsNullOrEmpty(query.NameStartsWith) && !item.SortName.StartsWith(query.NameStartsWith, StringComparison.InvariantCultureIgnoreCase))
             {
@@ -713,21 +736,13 @@ namespace MediaBrowser.Controller.Entities
             }
 
             // Apply studio filter
-            if (query.StudioIds.Length > 0 && !query.StudioIds.Any(id =>
-            {
-                var studioItem = libraryManager.GetItemById(id);
-                return studioItem is not null && item.Studios.Contains(studioItem.Name, StringComparison.OrdinalIgnoreCase);
-            }))
+            if (query.StudioIds.Length > 0 && !studioNames.Overlaps(item.Studios))
             {
                 return false;
             }
 
             // Apply genre filter
-            if (query.GenreIds.Count > 0 && !query.GenreIds.Any(id =>
-            {
-                var genreItem = libraryManager.GetItemById(id);
-                return genreItem is not null && item.Genres.Contains(genreItem.Name, StringComparison.OrdinalIgnoreCase);
-            }))
+            if (query.GenreIds.Count > 0 && !genreNames.Overlaps(item.Genres))
             {
                 return false;
             }
