@@ -290,6 +290,14 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
 
     private void DeleteHlsPartialStreamFiles(string outputFilePath)
     {
+        // PXcache: a completed short-item VOD is preserved for instant replay.
+        // The sidecar is only removed by an explicit cache purge or a seek rewrite.
+        if (PxIsCompleteHlsVod(outputFilePath) && File.Exists(outputFilePath + ".pxvod"))
+        {
+            _logger.LogInformation("PXcache: preserving completed VOD {Path}", outputFilePath);
+            return;
+        }
+
         var directory = Path.GetDirectoryName(outputFilePath)
                         ?? throw new ArgumentException("Path can't be a root directory.", nameof(outputFilePath));
 
@@ -651,6 +659,7 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
         if (process.ExitCode == 0)
         {
             _logger.LogInformation("FFmpeg exited with code 0");
+            PxMarkCompletedVod(job, state);
         }
         else
         {
@@ -658,6 +667,147 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
         }
 
         job.Dispose();
+    }
+
+    /// <summary>
+    /// PXcache: runtime limit under which completed HLS VODs are preserved for
+    /// replay. Keep in sync with Jellyfin.Api StreamingHelpers.PxShortItemMaxTicks.
+    /// </summary>
+    private const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
+
+    private static bool PxIsCompleteHlsVod(string playlistPath)
+    {
+        try
+        {
+            return File.Exists(playlistPath)
+                && File.ReadAllText(playlistPath).Contains("#EXT-X-ENDLIST", StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+    }
+
+    private const long PxDefaultMaxCacheBytes = 5L * 1024 * 1024 * 1024;
+
+    private static long PxMaxCacheBytes()
+    {
+        var env = Environment.GetEnvironmentVariable("PXCACHE_MAX_GB");
+        if (!long.TryParse(env, out var gb) || gb <= 0)
+        {
+            return PxDefaultMaxCacheBytes;
+        }
+
+        return gb * 1024L * 1024L * 1024L;
+    }
+
+    private static long PxVodSize(string side)
+    {
+        var baseName = side[..^".pxvod".Length];
+        var size = File.Exists(baseName + ".m3u8") ? new FileInfo(baseName + ".m3u8").Length : 0;
+        var dir = new DirectoryInfo(baseName);
+        if (dir.Exists)
+        {
+            foreach (var f in dir.EnumerateFiles("*", SearchOption.AllDirectories))
+            {
+                try
+                {
+                    size += f.Length;
+                }
+                catch
+                {
+                    // best-effort accounting
+                }
+            }
+        }
+
+        return size;
+    }
+
+    private void PxEnforceCacheCap(string justSidecar)
+    {
+        try
+        {
+            var budget = PxMaxCacheBytes();
+            if (budget <= 0)
+            {
+                return;
+            }
+
+            var dirs = Directory.GetDirectories(Path.GetDirectoryName(justSidecar)!, "*.pxvod", SearchOption.AllDirectories);
+            var items = new List<(string Sidecar, long Size, DateTime Time)>();
+            foreach (var d in dirs)
+            {
+                var side = d + ".pxvod";
+                if (!File.Exists(side) || string.Equals(side, justSidecar, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    items.Add((side, PxVodSize(side), File.GetLastWriteTimeUtc(side)));
+                }
+                catch
+                {
+                    // unreadable sidecars are skipped this round
+                }
+            }
+
+            var total = items.Sum(i => i.Size);
+            foreach (var i in items.OrderBy(i => i.Time))
+            {
+                if (total + PxVodSize(justSidecar) <= budget)
+                {
+                    break;
+                }
+
+                try
+                {
+                    var baseName = i.Sidecar[..^".pxvod".Length];
+                    File.Delete(i.Sidecar);
+                    File.Delete(baseName + ".m3u8");
+                    Directory.Delete(baseName, true);
+                    total -= i.Size;
+                    _logger.LogInformation("PXcache: evicted oldest preserved VOD {Key} ({Bytes} bytes)", Path.GetFileName(baseName), i.Size);
+                }
+                catch
+                {
+                    // best-effort eviction
+                }
+            }
+        }
+        catch
+        {
+            // cache cap enforcement is best-effort by design
+        }
+    }
+
+    private void PxMarkCompletedVod(TranscodingJob job, StreamState state)
+    {
+        try
+        {
+            var path = job.Path;
+            var runTimeTicks = state.RunTimeTicks ?? 0;
+            if (string.IsNullOrEmpty(path)
+                || !path.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase)
+                || runTimeTicks <= 0
+                || runTimeTicks > PxShortItemMaxTicks
+                || !PxIsCompleteHlsVod(path))
+            {
+                return;
+            }
+
+            File.WriteAllText(
+                path + ".pxvod",
+                runTimeTicks.ToString(CultureInfo.InvariantCulture));
+            _logger.LogInformation("PXcache: marked completed HLS VOD for reuse: {Path}", path);
+            PxEnforceCacheCap(path + ".pxvod");
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "PXcache: failed to mark completed VOD");
+        }
     }
 
     private async Task AcquireResources(StreamState state, CancellationTokenSource cancellationTokenSource)
