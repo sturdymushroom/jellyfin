@@ -1001,20 +1001,51 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
 
             try
             {
-                var relative = file[path.Length..].TrimStart(Path.DirectorySeparatorChar);
                 var skip = false;
-                for (var dir = Path.GetDirectoryName(Path.Combine(path, relative))!; dir!.Length > path.Length && dir.StartsWith(path, StringComparison.Ordinal); dir = Path.GetDirectoryName(dir))
+
+                // Flat upstream layout: segments "<key>[main?]<digits>.ts" sit beside
+                // the playlist "<key>.m3u8" + sidecar "<key>.m3u8.pxvod". Resolve the
+                // key by validating progressively shorter digit-stripped suffixes
+                // (rendition keys may themselves end in digits).
+                var dir = Path.GetDirectoryName(file)!;
+                var stem = Path.GetFileNameWithoutExtension(file);
+                var len = stem.Length;
+                for (var cut = 1; cut <= 6 && cut <= len; cut++)
                 {
-                    // Sidecars live next to the PLAYLIST ("<name>.m3u8.pxvod");
-                    // also honor the legacy dir-sibling spelling.
-                    if (File.Exists(dir + ".pxvod") || File.Exists(dir + ".m3u8.pxvod"))
+                    if (!char.IsDigit(stem[len - cut]))
+                    {
+                        break;
+                    }
+
+                    var candidate = Path.Combine(dir, stem[..(len - cut)] + ".m3u8.pxvod");
+                    if (File.Exists(candidate))
                     {
                         skip = true;
                         break;
                     }
                 }
 
-                if (skip || File.Exists(file + ".pxvod"))
+                // Subdirectory layout: segment tree protected by a sibling sidecar
+                // ("<key>/" dir with "<key>.m3u8.pxvod": both spellings honored).
+                if (!skip)
+                {
+                    var relative = file[path.Length..].TrimStart(Path.DirectorySeparatorChar);
+                    for (var d = Path.GetDirectoryName(Path.Combine(path, relative))!; d!.Length > path.Length && d.StartsWith(path, StringComparison.Ordinal); d = Path.GetDirectoryName(d))
+                    {
+                        if (File.Exists(d + ".pxvod") || File.Exists(d + ".m3u8.pxvod"))
+                        {
+                            skip = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!skip && File.Exists(file + ".pxvod"))
+                {
+                    skip = true; // the protected playlist itself
+                }
+
+                if (skip)
                 {
                     preserved++;
                     continue;
