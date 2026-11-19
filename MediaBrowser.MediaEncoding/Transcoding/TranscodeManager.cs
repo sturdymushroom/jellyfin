@@ -802,9 +802,10 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
             return recorded;
         }
 
-        var baseName = side[..^".pxvod".Length];
-        var size = File.Exists(baseName + ".m3u8") ? new FileInfo(baseName + ".m3u8").Length : 0;
-        var dir = new DirectoryInfo(baseName);
+        var playlistPath = side[..^".pxvod".Length]; // "<name>.m3u8"
+        var size = File.Exists(playlistPath) ? new FileInfo(playlistPath).Length : 0;
+        var segDir = playlistPath.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase) ? playlistPath[..^5] : playlistPath;
+        var dir = new DirectoryInfo(segDir);
         if (dir.Exists)
         {
             foreach (var f in dir.EnumerateFiles("*", SearchOption.AllDirectories))
@@ -834,12 +835,13 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
             }
 
             var justSize = PxVodSize(justSidecar);
-            var dirs = Directory.GetDirectories(Path.GetDirectoryName(justSidecar)!, "*.pxvod", SearchOption.AllDirectories);
+            // Sidecars are FILES named "<playlist>.pxvod" — enumerate files, not
+            // directories; segment dirs are plain "<playlist-minus-m3u8>".
+            var sides = Directory.GetFiles(Path.GetDirectoryName(justSidecar)!, "*.pxvod", SearchOption.AllDirectories);
             var items = new List<(string Sidecar, long Size, DateTime Time)>();
-            foreach (var d in dirs)
+            foreach (var side in sides)
             {
-                var side = d + ".pxvod";
-                if (!File.Exists(side) || string.Equals(side, justSidecar, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(side, justSidecar, StringComparison.OrdinalIgnoreCase))
                 {
                     continue;
                 }
@@ -864,12 +866,17 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
 
                 try
                 {
-                    var baseName = i.Sidecar[..^".pxvod".Length];
+                    var playlistPath = i.Sidecar[..^".pxvod".Length]; // "<name>.m3u8"
                     File.Delete(i.Sidecar);
-                    File.Delete(baseName + ".m3u8");
-                    Directory.Delete(baseName, true);
+                    File.Delete(playlistPath);
+                    var segDir = playlistPath.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase) ? playlistPath[..^5] : playlistPath;
+                    if (Directory.Exists(segDir))
+                    {
+                        Directory.Delete(segDir, true);
+                    }
+
                     total -= i.Size;
-                    _logger.LogInformation("PXcache: evicted oldest preserved VOD {Key} ({Bytes} bytes)", Path.GetFileName(baseName), i.Size);
+                    _logger.LogInformation("PXcache: evicted oldest preserved VOD {Key} ({Bytes} bytes)", Path.GetFileName(playlistPath), i.Size);
                 }
                 catch
                 {
@@ -975,12 +982,16 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
         var logPath = _serverConfigurationManager.ApplicationPaths.LogDirectoryPath;
         if (!Directory.Exists(path))
         {
+            _logger.LogInformation("PXcache: no transcode dir at boot ({Path}), wipe skipped", path);
             return;
         }
 
         var cutoff = DateTime.UtcNow - TimeSpan.FromDays(7);
+        var scanned = 0;
+        var preserved = 0;
         foreach (var file in _fileSystem.GetFilePaths(path, true))
         {
+            scanned++;
             // PXcache: preserved VODs survive restarts — skip sidecars, their
             // playlists, and any file inside a preserved segment directory.
             if (file.EndsWith(".pxvod", StringComparison.OrdinalIgnoreCase))
@@ -994,7 +1005,9 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
                 var skip = false;
                 for (var dir = Path.GetDirectoryName(Path.Combine(path, relative))!; dir!.Length > path.Length && dir.StartsWith(path, StringComparison.Ordinal); dir = Path.GetDirectoryName(dir))
                 {
-                    if (File.Exists(dir + ".pxvod"))
+                    // Sidecars live next to the PLAYLIST ("<name>.m3u8.pxvod");
+                    // also honor the legacy dir-sibling spelling.
+                    if (File.Exists(dir + ".pxvod") || File.Exists(dir + ".m3u8.pxvod"))
                     {
                         skip = true;
                         break;
@@ -1003,6 +1016,7 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
 
                 if (skip || File.Exists(file + ".pxvod"))
                 {
+                    preserved++;
                     continue;
                 }
             }
@@ -1021,6 +1035,8 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
                 _logger.LogError(ex, "Error deleting encoded media cache file {Path}", path);
             }
         }
+
+        _logger.LogInformation("PXcache: boot wipe scanned {Scanned} files, preserved {Preserved}", scanned, preserved);
 
         // Retain at most 7 days of ffmpeg per-run logs, but never while they sit
         // inside the transcode path (the wipe above owns that tree).

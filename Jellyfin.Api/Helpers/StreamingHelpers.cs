@@ -414,7 +414,7 @@ public static class StreamingHelpers
         var r = state.Request;
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"px{r.SegmentLength}v{v?.VideoCodec}b{v?.VideoBitRate}p{v?.Profile}w{v?.MaxWidth}x{v?.MaxHeight}q{v?.MaxVideoBitDepth}rg{v?.VideoRange}rgt{v?.VideoRangeType}lvl{v?.Level}di{v?.DeInterlace}avc{v?.RequireAvc}na{v?.RequireNonAnamorphic}a{r.AudioCodec}ab{r.AudioBitRate}ac{r.MaxAudioChannels}asr{r.AudioSampleRate}abd{r.MaxAudioBitDepth}vbr{r.EnableAudioVbrEncoding}asi{r.AudioStreamIndex}ssi{r.SubtitleStreamIndex}sm{r.SubtitleMethod}");
+            $"px{r.SegmentLength}v{v?.VideoCodec}b{v?.VideoBitRate}p{v?.Profile}w{v?.MaxWidth}x{v?.MaxHeight}q{v?.MaxVideoBitDepth}rgt{v?.VideoRangeType}lvl{v?.Level}di{v?.DeInterlace}avc{v?.RequireAvc}na{v?.RequireNonAnamorphic}a{r.AudioCodec}ab{r.AudioBitRate}ac{r.MaxAudioChannels}asr{r.AudioSampleRate}abd{r.MaxAudioBitDepth}vbr{r.EnableAudioVbrEncoding}asi{r.AudioStreamIndex}ssi{r.SubtitleStreamIndex}sm{r.SubtitleMethod}");
     }
 
     /// <summary>
