@@ -1,9 +1,12 @@
 #pragma warning disable RS0030 // Do not use banned APIs
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using Jellyfin.Data.Enums;
 using Jellyfin.Database.Implementations;
 using Jellyfin.Database.Implementations.Entities;
@@ -41,16 +44,82 @@ public class ItemCountService : IItemCountService
         _queryHelpers = queryHelpers;
     }
 
+    // PX mod: 30s TTL cache for GetCount/GetItemCounts. Both re-aggregate the
+    // full BaseItems table per call (audit items 7/8); library totals only
+    // change on scans, so a short-lived cache keyed by the serialized filter
+    // is exact and removes repeated GroupBy/Count scans on browse-heavy clients.
+    // Counts are cached as JSON strings so no caller-held instance is shared.
+    private const int PxCountsCacheTtlSeconds = 30;
+    private const int PxCountsCacheMaxEntries = 256;
+    private static readonly ConcurrentDictionary<string, (DateTime Expiry, int Count)> PxCountCache = new();
+    private static readonly ConcurrentDictionary<string, (DateTime Expiry, string CountsJson)> PxCountsCache = new();
+    private static readonly JsonSerializerOptions PxCountsJsonOptions = new()
+    {
+        ReferenceHandler = ReferenceHandler.IgnoreCycles,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    };
+
+    private static string PxCountsKey(InternalItemsQuery filter)
+    {
+        try
+        {
+            return JsonSerializer.Serialize(filter, PxCountsJsonOptions);
+        }
+        catch (ArgumentException)
+        {
+            return string.Empty;
+        }
+        catch (InvalidOperationException)
+        {
+            return string.Empty;
+        }
+        catch (NotSupportedException)
+        {
+            return string.Empty;
+        }
+    }
+
+    private static void PxPruneCountsCache<TVal>(ConcurrentDictionary<string, (DateTime Expiry, TVal)> cache)
+    {
+        if (cache.Count <= PxCountsCacheMaxEntries)
+        {
+            return;
+        }
+
+        var now = DateTime.UtcNow;
+        foreach (var entry in cache)
+        {
+            if (entry.Value.Expiry <= now && cache.ContainsKey(entry.Key))
+            {
+                _ = cache.TryRemove(entry.Key, out _);
+            }
+        }
+    }
+
     /// <inheritdoc/>
     public int GetCount(InternalItemsQuery filter)
     {
         ArgumentNullException.ThrowIfNull(filter);
         _queryHelpers.PrepareFilterQuery(filter);
 
+        var pxKey = PxCountsKey(filter);
+        if (!string.IsNullOrEmpty(pxKey) && PxCountCache.TryGetValue(pxKey, out var pxHit) && pxHit.Expiry > DateTime.UtcNow)
+        {
+            return pxHit.Count;
+        }
+
         using var context = _dbProvider.CreateDbContext();
         var dbQuery = _queryHelpers.TranslateQuery(context.BaseItems.AsNoTracking(), context, filter);
 
-        return dbQuery.Count();
+        var pxCount = dbQuery.Count();
+
+        if (!string.IsNullOrEmpty(pxKey))
+        {
+            PxCountCache[pxKey] = (DateTime.UtcNow.AddSeconds(PxCountsCacheTtlSeconds), pxCount);
+            PxPruneCountsCache(PxCountCache);
+        }
+
+        return pxCount;
     }
 
     /// <inheritdoc />
@@ -58,6 +127,19 @@ public class ItemCountService : IItemCountService
     {
         ArgumentNullException.ThrowIfNull(filter);
         _queryHelpers.PrepareFilterQuery(filter);
+
+        var pxKey = PxCountsKey(filter);
+        if (!string.IsNullOrEmpty(pxKey) && PxCountsCache.TryGetValue(pxKey, out var pxHit) && pxHit.Expiry > DateTime.UtcNow)
+        {
+            try
+            {
+                return JsonSerializer.Deserialize<ItemCounts>(pxHit.CountsJson, PxCountsJsonOptions) ?? new ItemCounts();
+            }
+            catch (JsonException)
+            {
+                // fall through to a fresh computation
+            }
+        }
 
         using var context = _dbProvider.CreateDbContext();
         var dbQuery = _queryHelpers.TranslateQuery(context.BaseItems.AsNoTracking(), context, filter);
@@ -118,6 +200,12 @@ public class ItemCountService : IItemCountService
             {
                 result.BookCount = count.Count;
             }
+        }
+
+        if (!string.IsNullOrEmpty(pxKey))
+        {
+            PxCountsCache[pxKey] = (DateTime.UtcNow.AddSeconds(PxCountsCacheTtlSeconds), JsonSerializer.Serialize(result, PxCountsJsonOptions));
+            PxPruneCountsCache(PxCountsCache);
         }
 
         return result;

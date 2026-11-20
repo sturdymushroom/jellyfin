@@ -1252,6 +1252,17 @@ namespace Emby.Server.Implementations.Session
         /// <inheritdoc />
         public SessionInfoDto ToSessionInfoDto(SessionInfo sessionInfo)
         {
+            return ToSessionInfoDto(sessionInfo, scrubTranscodingInfo: false);
+        }
+
+        private SessionInfoDto ToSessionInfoDto(SessionInfo sessionInfo, bool scrubTranscodingInfo)
+        {
+            var pxTranscoding = sessionInfo.TranscodingInfo;
+            if (scrubTranscodingInfo && pxTranscoding is not null)
+            {
+                pxTranscoding = PxCloneTranscodingInfoWithoutAccel(pxTranscoding);
+            }
+
             return new SessionInfoDto
             {
                 PlayState = sessionInfo.PlayState,
@@ -1272,7 +1283,7 @@ namespace Emby.Server.Implementations.Session
                 NowViewingItem = sessionInfo.NowViewingItem,
                 DeviceId = sessionInfo.DeviceId,
                 ApplicationVersion = sessionInfo.ApplicationVersion,
-                TranscodingInfo = sessionInfo.TranscodingInfo,
+                TranscodingInfo = pxTranscoding,
                 IsActive = sessionInfo.IsActive,
                 SupportsMediaControl = sessionInfo.SupportsMediaControl,
                 SupportsRemoteControl = sessionInfo.SupportsRemoteControl,
@@ -1284,6 +1295,26 @@ namespace Emby.Server.Implementations.Session
                 SupportedCommands = sessionInfo.SupportedCommands
             };
         }
+
+        // PX mod: clone instead of mutating the live SharedVersion SessionInfo state,
+        // which raced with playback progress updates and leaked the scrubbed
+        // value to admin viewers of the same session (audit re-run finding).
+        private static TranscodingInfo PxCloneTranscodingInfoWithoutAccel(TranscodingInfo info) => new()
+        {
+            AudioCodec = info.AudioCodec,
+            VideoCodec = info.VideoCodec,
+            Container = info.Container,
+            IsVideoDirect = info.IsVideoDirect,
+            IsAudioDirect = info.IsAudioDirect,
+            Bitrate = info.Bitrate,
+            Framerate = info.Framerate,
+            CompletionPercentage = info.CompletionPercentage,
+            Width = info.Width,
+            Height = info.Height,
+            AudioChannels = info.AudioChannels,
+            HardwareAccelerationType = HardwareAccelerationType.none,
+            TranscodeReasons = info.TranscodeReasons
+        };
 
         /// <inheritdoc />
         public Task SendMessageCommand(string controllingSessionId, string sessionId, MessageCommand command, CancellationToken cancellationToken)
@@ -2157,27 +2188,13 @@ namespace Emby.Server.Implementations.Session
                 result = result.Where(i => i.UserId.IsEmpty() || i.ContainsUser(userId));
             }
 
-            if (!userIsAdmin)
-            {
-                // Don't report acceleration type for non-admin users.
-                result = result.Select(r =>
-                {
-                    if (r.TranscodingInfo is not null)
-                    {
-                        r.TranscodingInfo.HardwareAccelerationType = HardwareAccelerationType.none;
-                    }
-
-                    return r;
-                });
-            }
-
             if (activeWithinSeconds.HasValue && activeWithinSeconds.Value > 0)
             {
                 var minActiveDate = DateTime.UtcNow.AddSeconds(0 - activeWithinSeconds.Value);
                 result = result.Where(i => i.LastActivityDate >= minActiveDate);
             }
 
-            return result.Select(ToSessionInfoDto).ToList();
+            return result.Select(s => ToSessionInfoDto(s, scrubTranscodingInfo: !userIsAdmin)).ToList();
         }
 
         /// <inheritdoc />
