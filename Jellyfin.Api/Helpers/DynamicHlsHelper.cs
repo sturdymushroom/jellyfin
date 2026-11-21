@@ -25,6 +25,7 @@ using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.Net;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Net.Http.Headers;
 
@@ -46,6 +47,7 @@ public class DynamicHlsHelper
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly EncodingHelper _encodingHelper;
     private readonly ITrickplayManager _trickplayManager;
+    private readonly IConfiguration _configuration;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DynamicHlsHelper"/> class.
@@ -61,6 +63,7 @@ public class DynamicHlsHelper
     /// <param name="httpContextAccessor">Instance of the <see cref="IHttpContextAccessor"/> interface.</param>
     /// <param name="encodingHelper">Instance of <see cref="EncodingHelper"/>.</param>
     /// <param name="trickplayManager">Instance of <see cref="ITrickplayManager"/>.</param>
+    /// <param name="configuration">Application configuration (host configuration).</param>
     public DynamicHlsHelper(
         ILibraryManager libraryManager,
         IUserManager userManager,
@@ -72,7 +75,8 @@ public class DynamicHlsHelper
         ILogger<DynamicHlsHelper> logger,
         IHttpContextAccessor httpContextAccessor,
         EncodingHelper encodingHelper,
-        ITrickplayManager trickplayManager)
+        ITrickplayManager trickplayManager,
+        IConfiguration configuration)
     {
         _libraryManager = libraryManager;
         _userManager = userManager;
@@ -85,6 +89,7 @@ public class DynamicHlsHelper
         _httpContextAccessor = httpContextAccessor;
         _encodingHelper = encodingHelper;
         _trickplayManager = trickplayManager;
+        _configuration = configuration;
     }
 
     /// <summary>
@@ -312,7 +317,39 @@ public class DynamicHlsHelper
             }
         }
 
-        if (EnableAdaptiveBitrateStreaming(state, isLiveStream, enableAdaptiveBitrateStreaming, _httpContextAccessor.HttpContext.GetNormalizedRemoteIP()))
+        // Bitrate ladder mode: when the request carries no explicit bitrate and
+        // a ladder is configured in application config ('Transcoding:Ladder',
+        // array of Mbps ints), emit one variant per ladder entry (highest first)
+        // so the client can adapt. Each sub-playlist URL carries its own
+        // 'VideoBitrate' query parameter, which the sub-playlist request resolves
+        // exactly like the classic adaptive-bitrate variants below, and each
+        // variant lands in its own transcode/cache slot.
+        // An absent/empty ladder keeps the pre-existing behavior bit-for-bit.
+        var ladderMbps = BitrateLadder.FromConfiguration(_configuration);
+        var ladderActive = ladderMbps.Count > 0 && (state.Request.VideoBitRate ?? 0) <= 0;
+        if (ladderActive)
+        {
+            var audioBps = state.OutputAudioBitrate ?? 0;
+            // Existing variants (main / DoVi / SDR-compat) already emitted at
+            // ~totalBitrate; never re-emit a rung at or above them.
+            var lastBps = totalBitrate + 1;
+            foreach (var entryMbps in ladderMbps)
+            {
+                var videoBps = entryMbps * 1_000_000;
+                var variantTotal = videoBps + audioBps;
+                if (variantTotal >= lastBps)
+                {
+                    continue;
+                }
+
+                var ladderQuery = new Dictionary<string, Microsoft.Extensions.Primitives.StringValues>(playlistQuery);
+                ladderQuery["VideoBitrate"] = videoBps.ToString(CultureInfo.InvariantCulture);
+                var ladderUrl = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(baseUrl, ladderQuery);
+                AppendPlaylist(builder, state, ladderUrl, variantTotal, subtitleGroup);
+                lastBps = variantTotal;
+            }
+        }
+        else if (EnableAdaptiveBitrateStreaming(state, isLiveStream, enableAdaptiveBitrateStreaming, _httpContextAccessor.HttpContext.GetNormalizedRemoteIP()))
         {
             var requestedVideoBitrate = state.VideoRequest?.VideoBitRate ?? 0;
 
