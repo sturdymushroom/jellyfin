@@ -598,6 +598,16 @@ namespace MediaBrowser.Controller.Entities
                         {
                             Logger.LogDebug("Removed item: {Path}", item.Path);
 
+                            // The file for this item is gone. If a new file for the same episode/movie
+                            // (same series+season+episode or same provider ids/production year) was
+                            // resolved in this refresh, carry the watched/resume state onto it before
+                            // the old item is deleted.
+                            ReplacementUserDataPreservation.PreserveUserDataAcrossReplacement(
+                                item,
+                                newItems,
+                                BaseItem.UserManager?.GetUsers() ?? [],
+                                BaseItem.UserDataManager!);
+
                             actuallyRemoved.Add(item);
                             item.SetParent(null);
                             LibraryManager.DeleteItem(item, new DeleteOptions { DeleteFileLocation = false }, this, false);

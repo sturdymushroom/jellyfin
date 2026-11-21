@@ -527,6 +527,8 @@ namespace MediaBrowser.Controller.Entities
 
         public static IUserDataManager UserDataManager { get; set; }
 
+        public static IUserManager UserManager { get; set; }
+
         public static IChannelManager ChannelManager { get; set; }
 
         public static IMediaSourceManager MediaSourceManager { get; set; }

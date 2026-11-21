@@ -16,31 +16,14 @@ public static class PxPrimeProfiles
 {
     private const string ProfileDirName = "pxprime";
     private const int MaxIntents = 16;
+    private const char Quote = '"';
     private static readonly object _lock = new object();
     private static readonly object _intentLock = new object();
     private static readonly Queue<(string DeviceId, Guid ItemId)> _intents = new();
-    private const char quote = '"';
     private static readonly JsonSerializerOptions _jsonOptions = new(JsonSerializerDefaults.Web);
 
     /// <summary>
-    /// Rendition recorded for a device.
-    /// </summary>
-    /// <param name="VideoCodec">The output video codec the device received.</param>
-    /// <param name="VideoBitRate">The output video bitrate the device received.</param>
-    /// <param name="AudioCodec">The output audio codec the device received.</param>
-    /// <param name="AudioBitRate">The output audio bitrate the device received.</param>
-    /// <param name="MaxHeight">The output video max height the device received.</param>
-    /// <param name="UpdatedAtUtc">When this rendition was last observed.</param>
-    public sealed record PxPrimeProfile(
-        string VideoCodec,
-        int? VideoBitRate,
-        string AudioCodec,
-        int? AudioBitRate,
-        int? MaxHeight,
-        DateTime UpdatedAtUtc);
-
-    /// <summary>
-    /// Baseline fallback replicated from the known TV playback route; used only
+    /// Gets the baseline fallback replicated from the known TV playback route; used only
     /// before the first real transcode has been observed.
     /// </summary>
     public static PxPrimeProfile Default => new("h265", 800000, "aac", 128000, 360, DateTime.MinValue);
@@ -54,7 +37,7 @@ public static class PxPrimeProfiles
     /// <param name="itemId">The hovered item.</param>
     public static void NotifyPlaybackInfo(string? authHeader, string? embyDeviceId, Guid itemId)
     {
-        if (itemId == Guid.Empty)
+        if (itemId.Equals(Guid.Empty))
         {
             return;
         }
@@ -67,9 +50,9 @@ public static class PxPrimeProfiles
             {
                 i += "DeviceId=".Length;
                 var rest = authHeader[i..];
-                if (rest.StartsWith(quote))
+                if (rest.StartsWith(Quote))
                 {
-                    var end = rest.IndexOf(quote, 1);
+                    var end = rest.IndexOf(Quote, 1);
                     if (end > 0)
                     {
                         deviceId = rest[1..end];
@@ -157,6 +140,14 @@ public static class PxPrimeProfiles
     /// Record the rendition a device just received. Failures are logged and
     /// swallowed — prime targeting is best-effort.
     /// </summary>
+    /// <param name="paths">The server application paths.</param>
+    /// <param name="logger">The logger.</param>
+    /// <param name="deviceId">The id of the device that received the rendition.</param>
+    /// <param name="videoCodec">The video codec actually delivered, if known.</param>
+    /// <param name="videoBitRate">The video bitrate actually delivered, if known.</param>
+    /// <param name="audioCodec">The audio codec actually delivered, if known.</param>
+    /// <param name="audioBitRate">The audio bitrate actually delivered, if known.</param>
+    /// <param name="maxHeight">The max picture height actually delivered, if known.</param>
     public static void Capture(
         IServerApplicationPaths paths,
         ILogger logger,
@@ -211,6 +202,8 @@ public static class PxPrimeProfiles
     /// <summary>
     /// The most recently captured rendition across all devices.
     /// </summary>
+    /// <param name="paths">The server application paths.</param>
+    /// <returns>The most recent rendition, or the baseline fallback.</returns>
     public static PxPrimeProfile Latest(IServerApplicationPaths paths)
     {
         try
@@ -244,4 +237,21 @@ public static class PxPrimeProfiles
             return Default;
         }
     }
+
+    /// <summary>
+    /// Rendition recorded for a device.
+    /// </summary>
+    /// <param name="VideoCodec">The output video codec the device received.</param>
+    /// <param name="VideoBitRate">The output video bitrate the device received.</param>
+    /// <param name="AudioCodec">The output audio codec the device received.</param>
+    /// <param name="AudioBitRate">The output audio bitrate the device received.</param>
+    /// <param name="MaxHeight">The output video max height the device received.</param>
+    /// <param name="UpdatedAtUtc">When this rendition was last observed.</param>
+    public sealed record PxPrimeProfile(
+        string VideoCodec,
+        int? VideoBitRate,
+        string AudioCodec,
+        int? AudioBitRate,
+        int? MaxHeight,
+        DateTime UpdatedAtUtc);
 }
