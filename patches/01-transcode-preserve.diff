@@ -1,0 +1,79 @@
+diff --git a/MediaBrowser.MediaEncoding/Transcoding/TranscodeManager.cs b/MediaBrowser.MediaEncoding/Transcoding/TranscodeManager.cs
+index dfc057f..885d8d1 100644
+--- a/MediaBrowser.MediaEncoding/Transcoding/TranscodeManager.cs
++++ b/MediaBrowser.MediaEncoding/Transcoding/TranscodeManager.cs
+@@ -290,6 +290,14 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
+ 
+     private void DeleteHlsPartialStreamFiles(string outputFilePath)
+     {
++        // PXcache: a completed short-item VOD is preserved for instant replay.
++        // The sidecar is only removed by an explicit cache purge or a seek rewrite.
++        if (PxIsCompleteHlsVod(outputFilePath) && File.Exists(outputFilePath + ".pxvod"))
++        {
++            _logger.LogInformation("PXcache: preserving completed VOD {Path}", outputFilePath);
++            return;
++        }
++
+         var directory = Path.GetDirectoryName(outputFilePath)
+                         ?? throw new ArgumentException("Path can't be a root directory.", nameof(outputFilePath));
+ 
+@@ -651,6 +659,7 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
+         if (process.ExitCode == 0)
+         {
+             _logger.LogInformation("FFmpeg exited with code 0");
++            PxMarkCompletedVod(job, state);
+         }
+         else
+         {
+@@ -660,6 +669,51 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
+         job.Dispose();
+     }
+ 
++    /// <summary>
++    /// PXcache: runtime limit under which completed HLS VODs are preserved for
++    /// replay. Keep in sync with Jellyfin.Api StreamingHelpers.PxShortItemMaxTicks.
++    /// </summary>
++    private const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
++
++    private static bool PxIsCompleteHlsVod(string playlistPath)
++    {
++        try
++        {
++            return File.Exists(playlistPath)
++                && File.ReadAllText(playlistPath).Contains("#EXT-X-ENDLIST", StringComparison.OrdinalIgnoreCase);
++        }
++        catch (Exception)
++        {
++            return false;
++        }
++    }
++
++    private void PxMarkCompletedVod(TranscodingJob job, StreamState state)
++    {
++        try
++        {
++            var path = job.Path;
++            var runTimeTicks = state.RunTimeTicks ?? 0;
++            if (string.IsNullOrEmpty(path)
++                || !path.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase)
++                || runTimeTicks <= 0
++                || runTimeTicks > PxShortItemMaxTicks
++                || !PxIsCompleteHlsVod(path))
++            {
++                return;
++            }
++
++            File.WriteAllText(
++                path + ".pxvod",
++                runTimeTicks.ToString(CultureInfo.InvariantCulture));
++            _logger.LogInformation("PXcache: marked completed HLS VOD for reuse: {Path}", path);
++        }
++        catch (Exception ex)
++        {
++            _logger.LogDebug(ex, "PXcache: failed to mark completed VOD");
++        }
++    }
++
+     private async Task AcquireResources(StreamState state, CancellationTokenSource cancellationTokenSource)
+     {
+         if (state.MediaSource.RequiresOpening && string.IsNullOrWhiteSpace(state.Request.LiveStreamId))

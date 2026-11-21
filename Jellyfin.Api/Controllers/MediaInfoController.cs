@@ -12,6 +12,7 @@ using Jellyfin.Extensions;
 using MediaBrowser.Common.Extensions;
 using MediaBrowser.Controller.Devices;
 using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Streaming;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Model.MediaInfo;
 using Microsoft.AspNetCore.Authorization;
@@ -84,6 +85,7 @@ public class MediaInfoController : BaseJellyfinApiController
             return NotFound();
         }
 
+        PxPrimeProfiles.NotifyPlaybackInfo(Request.Headers.Authorization.ToString(), Request.Headers["X-Emby-DeviceId"].ToString(), itemId);
         return await _mediaInfoHelper.GetPlaybackInfo(item, user, Request).ConfigureAwait(false);
     }
 
@@ -174,6 +176,7 @@ public class MediaInfoController : BaseJellyfinApiController
             return NotFound();
         }
 
+        PxPrimeProfiles.NotifyPlaybackInfo(Request.Headers.Authorization.ToString(), Request.Headers["X-Emby-DeviceId"].ToString(), itemId);
         var info = await _mediaInfoHelper.GetPlaybackInfo(
                 item,
                 user,

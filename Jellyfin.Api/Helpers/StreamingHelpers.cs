@@ -378,11 +378,43 @@ public static class StreamingHelpers
     {
         var data = $"{state.MediaPath}-{state.UserAgent}-{deviceId!}-{playSessionId!}";
 
+        // PXcache: short items get a stable output path so a completed HLS VOD
+        // is reused across sessions/clients instead of re-encoding. Session id,
+        // device id and user agent are dropped from the key; file mtime covers
+        // same-path file replacements.
+        var runTimeTicks = state.RunTimeTicks ?? 0;
+        if (runTimeTicks > 0 && runTimeTicks <= PxShortItemMaxTicks)
+        {
+            data = $"pxshort-{state.MediaPath}-{File.GetLastWriteTimeUtc(state.MediaPath).Ticks}-{PxRenditionKey(state)}";
+        }
+
         var filename = data.GetMD5().ToString("N", CultureInfo.InvariantCulture);
         var ext = outputFileExtension.ToLowerInvariant();
         var folder = serverConfigurationManager.GetTranscodePath();
 
         return Path.Combine(folder, filename + ext);
+    }
+
+    /// <summary>
+    /// PXcache: runtime limit under which transcode outputs are cache-stable.
+    /// Keep in sync with MediaBrowser.MediaEncoding TranscodeManager.PxShortItemMaxTicks.
+    /// </summary>
+    internal const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
+
+    /// <summary>
+    /// PXcache: coarse rendition fingerprint so different quality requests
+    /// land in different cache slots instead of serving a mismatched rendition.
+    /// Covers every request field that can change ffmpeg output; deliberately
+    /// excludes StartTimeTicks (segment-level seeks inside a complete cached
+    /// VOD are served from disk, so start position does not select the slot).
+    /// </summary>
+    internal static string PxRenditionKey(StreamState state)
+    {
+        var v = state.VideoRequest;
+        var r = state.Request;
+        return string.Create(
+            CultureInfo.InvariantCulture,
+            $"px{r.SegmentLength}v{v?.VideoCodec}b{v?.VideoBitRate}p{v?.Profile}w{v?.MaxWidth}x{v?.MaxHeight}q{v?.MaxVideoBitDepth}rgt{v?.VideoRangeType}lvl{v?.Level}di{v?.DeInterlace}avc{v?.RequireAvc}na{v?.RequireNonAnamorphic}a{r.AudioCodec}ab{r.AudioBitRate}ac{r.MaxAudioChannels}asr{r.AudioSampleRate}abd{r.MaxAudioBitDepth}vbr{r.EnableAudioVbrEncoding}asi{r.AudioStreamIndex}ssi{r.SubtitleStreamIndex}sm{r.SubtitleMethod}");
     }
 
     /// <summary>

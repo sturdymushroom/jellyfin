@@ -1,0 +1,23 @@
+diff --git a/Jellyfin.Api/Helpers/StreamingHelpers.cs b/Jellyfin.Api/Helpers/StreamingHelpers.cs
+index 0d8070fcaf..196c438258 100644
+--- a/Jellyfin.Api/Helpers/StreamingHelpers.cs
++++ b/Jellyfin.Api/Helpers/StreamingHelpers.cs
+@@ -404,13 +404,17 @@ public static class StreamingHelpers
+     /// <summary>
+     /// PXcache: coarse rendition fingerprint so different quality requests
+     /// land in different cache slots instead of serving a mismatched rendition.
++    /// Covers every request field that can change ffmpeg output; deliberately
++    /// excludes StartTimeTicks (segment-level seeks inside a complete cached
++    /// VOD are served from disk, so start position does not select the slot).
+     /// </summary>
+     internal static string PxRenditionKey(StreamState state)
+     {
+         var v = state.VideoRequest;
++        var r = state.Request;
+         return string.Create(
+             CultureInfo.InvariantCulture,
+-            $"px{state.Request.SegmentLength}v{v?.VideoCodec}b{v?.VideoBitRate}p{v?.Profile}w{v?.MaxWidth}x{v?.MaxHeight}a{state.Request.AudioCodec}ab{state.Request.AudioBitRate}ac{state.Request.MaxAudioChannels}s{state.Request.StartTimeTicks ?? 0}");
++            $"px{r.SegmentLength}v{v?.VideoCodec}b{v?.VideoBitRate}p{v?.Profile}w{v?.MaxWidth}x{v?.MaxHeight}q{v?.MaxVideoBitDepth}rgt{v?.VideoRangeType}lvl{v?.Level}di{v?.DeInterlace}avc{v?.RequireAvc}na{v?.RequireNonAnamorphic}a{r.AudioCodec}ab{r.AudioBitRate}ac{r.MaxAudioChannels}asr{r.AudioSampleRate}abd{r.MaxAudioBitDepth}vbr{r.EnableAudioVbrEncoding}asi{r.AudioStreamIndex}ssi{r.SubtitleStreamIndex}sm{r.SubtitleMethod}");
+     }
+ 
+     /// <summary>

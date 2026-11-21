@@ -12,6 +12,7 @@ using Jellyfin.Database.Implementations.Entities;
 using Jellyfin.Extensions;
 using MediaBrowser.Controller.Dto;
 using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Streaming;
 using MediaBrowser.Controller.Entities.Audio;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Library;
@@ -100,6 +101,7 @@ public class UserLibraryController : BaseJellyfinApiController
             return NotFound();
         }
 
+        PxPrimeProfiles.NotifyPlaybackInfo(Request.Headers.Authorization.ToString(), Request.Headers["X-Emby-DeviceId"].ToString(), itemId);
         await RefreshOnDemandIfNeeded(item).ConfigureAwait(false);
 
         var dtoOptions = new DtoOptions();

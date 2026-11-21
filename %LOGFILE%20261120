@@ -1,0 +1,615 @@
+[2026-11-20 00:00:51.865] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:01:51.975] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:02:53.983] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:03:55.925] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:04:56.003] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:05:57.896] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:06:59.864] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:07:59.951] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:09:01.920] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:10:04.000] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:11:05.972] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:12:07.873] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:13:07.905] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:14:09.866] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:15:09.947] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:16:11.858] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:17:11.879] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:18:13.877] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:19:13.978] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:20:15.909] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:21:17.899] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:22:19.867] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:23:19.887] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:24:19.959] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:25:21.984] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:26:23.917] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:27:25.963] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:28:27.895] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:29:29.976] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:30:31.943] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:31:33.881] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:32:35.866] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:33:35.976] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:34:37.872] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:35:39.869] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:36:39.903] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:37:41.974] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:38:43.902] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:39:45.886] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:40:45.903] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:41:47.835] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:42:49.847] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:43:49.938] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:44:51.827] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:45:51.898] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:46:51.919] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:47:53.842] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:48:53.866] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:49:55.957] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:50:57.911] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:51:59.856] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:53:01.969] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:54:03.858] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:55:03.941] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:56:05.824] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:57:05.889] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:58:07.967] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 00:59:09.904] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:00:09.924] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:01:09.966] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:02:11.916] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:03:13.827] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:04:15.855] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:05:15.892] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:06:17.855] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:07:17.879] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:08:17.904] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:09:19.963] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:10:21.896] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:11:23.896] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:12:23.983] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:13:25.975] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:14:27.855] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:15:28.002] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:16:29.921] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:17:29.984] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:18:31.865] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:19:31.906] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:20:31.940] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:21:31.962] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:22:33.874] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:23:33.917] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:24:35.847] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:25:35.991] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:26:37.890] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:27:37.939] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:28:39.917] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:28:40.126] [INF] [19] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| Loaded ledger: 130 already-downloaded entries.
+[2026-11-20 01:28:40.402] [INF] [17] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| TMDB upcoming: 20 entries.
+[2026-11-20 01:28:40.439] [INF] [17] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| TMDB now_playing: 20 entries.
+[2026-11-20 01:28:40.440] [INF] [17] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| 40 unique candidates from TMDB.
+[2026-11-20 01:28:43.438] [WRN] [21] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| yt-dlp exit 1 for /Volumes/MySSD/Media/TrailersPool/Project Hail Mary (2026).mp4.
+[2026-11-20 01:28:43.492] [INF] [21] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| No YouTube trailer for Lilo & Scratch.
+[2026-11-20 01:28:50.896] [WRN] [20] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| yt-dlp exit 1 for /Volumes/MySSD/Media/TrailersPool/November 1963 (2026).mp4.
+[2026-11-20 01:28:50.896] [INF] [20] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| Run complete: 0 downloaded across 3 candidates.
+[2026-11-20 01:28:50.896] [INF] [20] Emby.Server.Implementations.ScheduledTasks.TaskManager: Download TMDB Trailers (TrailerForge) "Completed" after 0 minute(s) and 10 seconds
+[2026-11-20 01:29:41.977] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:30:43.856] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:31:43.882] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:32:43.943] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:33:45.898] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:34:47.957] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:35:49.879] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:36:49.922] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:37:51.886] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:38:53.891] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:39:55.850] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:40:57.880] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:41:57.952] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:42:59.895] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:43:59.931] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:45:01.906] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:46:01.966] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:47:03.863] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:48:05.843] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:49:05.868] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:50:07.850] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:51:09.893] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:52:11.892] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:53:11.989] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:54:13.902] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:55:13.963] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:56:15.910] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:57:17.908] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:58:17.970] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 01:59:19.872] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:00:21.891] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:01:23.929] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:02:25.930] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:03:25.947] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:04:27.851] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:05:27.885] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:06:29.899] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:07:31.869] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:08:31.889] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:09:33.840] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:10:33.946] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:11:35.912] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:12:37.989] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:13:39.918] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:14:41.847] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:14:55.826] [INF] [32] Emby.Server.Implementations.ScheduledTasks.TaskManager: Extract Chapter Images "Completed" after 0 minute(s) and 0 seconds
+[2026-11-20 02:14:56.740] [INF] [32] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for Extract Chapter Images set to fire at 2026-11-21 02:00:00.000 -05:00, which is 23:45:03.2597960 from now.
+[2026-11-20 02:15:41.988] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:16:43.989] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:17:45.893] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:18:47.972] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:19:49.841] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:20:49.868] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:21:49.926] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:22:49.976] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:23:51.867] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:24:53.875] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:25:55.867] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:26:57.948] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:27:59.873] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:28:59.989] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:30:01.900] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:31:01.939] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:32:03.841] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:33:03.917] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:34:05.926] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:35:07.984] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:36:09.947] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:37:11.865] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:38:13.861] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:39:15.882] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:40:17.857] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:41:17.922] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:42:19.878] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:43:19.948] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:44:21.875] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:45:21.901] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:46:23.932] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:47:25.904] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:48:27.904] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:49:29.931] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:50:31.942] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:51:33.869] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:52:33.902] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:53:35.924] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:54:35.996] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:55:37.858] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:56:37.958] [INF] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:57:40.009] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:58:41.859] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 02:59:41.877] [INF] [22] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:00:41.955] [INF] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:01:43.946] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:02:45.915] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:03:47.856] [INF] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:04:48.000] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:05:49.885] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:06:51.908] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:07:53.970] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:08:55.969] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:09:57.877] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:10:57.981] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:11:59.908] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:13:01.954] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:14:03.860] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:14:56.048] [WRN] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Media not found at /Volumes/MySSD/Media/TrailersPool/All of a Sudden (2026).mp4 for item "d6202482-5172-92cd-4072-e323855e5b2f"
+[2026-11-20 03:14:56.054] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/The Debut (2026).mp4 [ID: "24bd8204-0423-bbd9-4354-171a4637a581"]
+[2026-11-20 03:14:56.057] [INF] [3] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -init_hw_device videotoolbox=vt -hwaccel videotoolbox -noautorotate -i file:"/Volumes/MySSD/Media/TrailersPool/The Debut (2026).mp4" -noautoscale -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=nv12" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/cced8a2eee9a4493b9b2d94d82e3ca9e/%08d.jpg"
+[2026-11-20 03:14:56.918] [INF] [17] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for Generate Trickplay Images set to fire at 2026-11-21 03:00:00.000 -05:00, which is 23:45:03.0819840 from now.
+[2026-11-20 03:14:58.648] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/The Debut (2026).mp4
+[2026-11-20 03:14:58.657] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/Hershey (2026).mp4 [ID: "a5d073ac-9068-e928-a9bd-97e233e5080b"]
+[2026-11-20 03:14:58.657] [INF] [3] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/Hershey (2026).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/b31e217a98f349fa898c6aecefaa181a/%08d.jpg"
+[2026-11-20 03:14:58.924] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/Hershey (2026).mp4
+[2026-11-20 03:14:58.926] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/The Holiday (2006).mp4 [ID: "114a2a59-3405-a1b7-ef59-799bbf0c15fe"]
+[2026-11-20 03:14:58.926] [INF] [3] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/The Holiday (2006).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/613b450fd7ae4ccb94bf839bb7724541/%08d.jpg"
+[2026-11-20 03:14:59.087] [INF] [17] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/The Holiday (2006).mp4
+[2026-11-20 03:14:59.088] [INF] [17] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/Ink (2026).mp4 [ID: "54a4c01b-5717-158d-8976-fa786e604484"]
+[2026-11-20 03:14:59.088] [INF] [17] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/Ink (2026).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/3ddb6e23ad18415d96b180a7f7c06bd8/%08d.jpg"
+[2026-11-20 03:14:59.267] [INF] [20] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/Ink (2026).mp4
+[2026-11-20 03:14:59.270] [INF] [20] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/Josephine (2026).mp4 [ID: "883164ed-52c5-1dfc-d6e8-fee3a72b2250"]
+[2026-11-20 03:14:59.270] [INF] [20] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/Josephine (2026).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/f34ff4ff90f046ac8fbdc42dacebdcef/%08d.jpg"
+[2026-11-20 03:14:59.625] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/Josephine (2026).mp4
+[2026-11-20 03:14:59.627] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/The Muppets (2011).mp4 [ID: "5b07dede-46ed-002a-87de-f63648ce08ea"]
+[2026-11-20 03:14:59.628] [INF] [3] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/The Muppets (2011).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/3c9a29ad4861448180263187d94de140/%08d.jpg"
+[2026-11-20 03:14:59.832] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/The Muppets (2011).mp4
+[2026-11-20 03:14:59.843] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/Rose (2026).mp4 [ID: "66400c2c-00b5-bded-dd18-e39af1f014ad"]
+[2026-11-20 03:14:59.843] [INF] [3] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/Rose (2026).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/7c483cbde1f2468d90afba8101a2ee62/%08d.jpg"
+[2026-11-20 03:15:00.081] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/Rose (2026).mp4
+[2026-11-20 03:15:00.090] [WRN] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Media not found at /Volumes/MySSD/Media/TrailersPool/A Talent for Murder (2026).mp4 for item "4188d1b0-f5e1-2ace-2431-8b03fab6c26c"
+[2026-11-20 03:15:00.090] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/THX-Eclipse.mp4 [ID: "0d1e9fda-fca0-a37b-98d4-838d3f61555d"]
+[2026-11-20 03:15:00.090] [INF] [3] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -init_hw_device videotoolbox=vt -hwaccel videotoolbox -noautorotate -i file:"/Volumes/MySSD/Media/TrailersPool/THX-Eclipse.mp4" -noautoscale -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=nv12" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/c2ec2290863f413681f5198e71717970/%08d.jpg"
+[2026-11-20 03:15:00.642] [INF] [26] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/THX-Eclipse.mp4
+[2026-11-20 03:15:00.644] [INF] [26] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/Wicker (2026).mp4 [ID: "053ab2b9-a7cb-2767-8913-4b9e55853b59"]
+[2026-11-20 03:15:00.644] [INF] [26] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/Wicker (2026).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/79d9bb5d0003490da2781175fc8ddd85/%08d.jpg"
+[2026-11-20 03:15:00.955] [INF] [26] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/Wicker (2026).mp4
+[2026-11-20 03:15:00.956] [INF] [26] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Creating trickplay files at 320 width, for /Volumes/MySSD/Media/TrailersPool/Zero A.D.: The Birth of Christ (2026).mp4 [ID: "91b3d70e-d072-102b-5254-a900b447828d"]
+[2026-11-20 03:15:00.956] [INF] [26] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Trickplay generation: /opt/homebrew/bin/ffmpeg -loglevel error -skip_frame nokey -i file:"/Volumes/MySSD/Media/TrailersPool/Zero A.D.: The Birth of Christ (2026).mp4" -map 0:0 -an -sn -vf "fps=0.10000000149011612,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*(a*sar))\,320)/2)*2:trunc(ow/(a*sar)/2)*2,format=yuv420p" -threads 2 -c:v mjpeg -qscale:v 4 -fps_mode passthrough -f image2 "/var/folders/53/vy2hn7ms5nd8g280jgfb3n9m0000gn/T/jellyfin/dabd712d218142cbac4d466d8c934f93/%08d.jpg"
+[2026-11-20 03:15:01.250] [INF] [3] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Finished creation of trickplay files for /Volumes/MySSD/Media/TrailersPool/Zero A.D.: The Birth of Christ (2026).mp4
+[2026-11-20 03:15:01.251] [INF] [3] Emby.Server.Implementations.ScheduledTasks.TaskManager: Generate Trickplay Images "Completed" after 0 minute(s) and 5 seconds
+[2026-11-20 03:15:03.888] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:16:05.893] [INF] [26] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:17:07.919] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:18:09.889] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:19:11.919] [INF] [17] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:20:11.952] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:21:12.007] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:22:14.009] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:23:16.028] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:24:17.919] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:24:55.761] [INF] [6] IntroSkipper.ScheduledTasks.DetectSegmentsTask: Scheduled Task is starting
+[2026-11-20 03:24:55.762] [INF] [22] IntroSkipper.Services.AnalysisScheduler: Starting analysis pass: "Library"
+[2026-11-20 03:24:55.860] [ERR] [6] IntroSkipper.FFmpeg.FFmpegService: The installed version of ffmpeg does not support chromaprint
+[2026-11-20 03:24:55.860] [INF] [22] IntroSkipper.ScheduledTasks.BaseItemAnalyzerTask: Skipping Chromaprint analysis! Chromaprint is not enabled in the current ffmpeg. If Jellyfin is running natively, install jellyfin-ffmpeg7. If Jellyfin is running in a container, upgrade to version 10.10.0 or newer.
+[2026-11-20 03:24:55.867] [INF] [22] IntroSkipper.Manager.SeasonResolver: Enumerating library PrimeTest
+[2026-11-20 03:24:55.884] [INF] [22] IntroSkipper.Manager.SeasonResolver: Enumerating library Trailers
+[2026-11-20 03:24:55.884] [INF] [22] IntroSkipper.Manager.SeasonResolver: Enumerating library Movies
+[2026-11-20 03:24:55.886] [INF] [22] IntroSkipper.Manager.SeasonResolver: Enumerating library Anime
+[2026-11-20 03:24:55.887] [INF] [22] IntroSkipper.Manager.SeasonResolver: Enumerating library Collections
+[2026-11-20 03:24:55.888] [INF] [22] IntroSkipper.Manager.SeasonResolver: Enumerating library Shows
+[2026-11-20 03:24:55.973] [INF] [6] Emby.Server.Implementations.ScheduledTasks.TaskManager: Detect and Analyze Media Segments "Completed" after 0 minute(s) and 0 seconds
+[2026-11-20 03:24:56.872] [INF] [19] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for Detect and Analyze Media Segments set to fire at 2026-11-21 03:10:00.000 -05:00, which is 23:45:03.1279660 from now.
+[2026-11-20 03:25:17.978] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:26:20.003] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:27:21.884] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:28:23.982] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:28:40.035] [INF] [31] Emby.Server.Implementations.ScheduledTasks.Tasks.OptimizeDatabaseTask: Vacuuming and analyzing jellyfin.db...
+[2026-11-20 03:28:40.111] [INF] [31] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: jellyfin.db optimized successfully!
+[2026-11-20 03:28:40.111] [INF] [31] Emby.Server.Implementations.ScheduledTasks.TaskManager: Optimize database "Completed" after 0 minute(s) and 0 seconds
+[2026-11-20 03:29:25.960] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:30:28.018] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:31:29.940] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:32:29.989] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:33:31.929] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:34:33.893] [INF] [31] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:35:35.906] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:36:35.934] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:37:37.904] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:38:39.948] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:39:40.013] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:40:41.990] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:41:43.917] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:42:45.922] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:43:47.982] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:44:48.006] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:45:49.904] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:46:51.904] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:47:52.038] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:48:54.039] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:49:55.897] [INF] [26] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:50:55.917] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:51:55.941] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:52:56.030] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:53:58.032] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:54:59.905] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:56:01.933] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:57:03.952] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:58:05.948] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 03:59:06.007] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:00:07.915] [INF] [6] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:01:07.985] [INF] [21] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:02:09.918] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:03:11.963] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:04:13.946] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:05:13.979] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:06:15.988] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:07:16.020] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:08:17.963] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:09:19.934] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:10:19.959] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:11:21.886] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:12:21.911] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:13:21.948] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:14:23.916] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:15:25.977] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:16:27.902] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:17:30.029] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:18:31.923] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:19:31.994] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:20:33.976] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:21:35.995] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:22:38.001] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:23:39.892] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:24:39.955] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:25:41.899] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:26:43.890] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:27:43.978] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:28:45.920] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:29:47.938] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:30:48.025] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:31:49.890] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:32:52.002] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:33:53.954] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:34:53.997] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:35:55.975] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:36:57.907] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:37:59.882] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:39:02.015] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:40:03.908] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:41:05.905] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:42:07.905] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:43:10.017] [INF] [26] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:44:11.868] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:45:11.900] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:46:11.933] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:47:11.961] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:48:11.997] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:49:13.889] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:50:13.947] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:51:15.952] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:52:17.887] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:53:17.967] [INF] [26] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:54:19.923] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:55:19.953] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:56:22.017] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:57:24.003] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:58:25.905] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 04:59:27.938] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:00:29.965] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:01:31.896] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:02:32.000] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:03:33.983] [INF] [10] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:04:34.017] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:05:35.902] [INF] [32] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:06:37.920] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:07:37.955] [INF] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:08:39.886] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:09:39.942] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:10:41.936] [INF] [29] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:11:43.945] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:12:43.972] [INF] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:13:45.868] [INF] [9] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:14:45.902] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:15:47.878] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:16:48.017] [INF] [27] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:17:49.874] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:18:49.895] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:19:51.959] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:20:53.914] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:21:55.895] [INF] [25] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:22:55.917] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:23:57.925] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:24:57.941] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:25:59.976] [INF] [24] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:27:01.952] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:28:01.996] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:29:03.884] [INF] [19] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:29:41.327] [INF] [24] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| Loaded ledger: 130 already-downloaded entries.
+[2026-11-20 05:29:41.666] [INF] [35] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| TMDB upcoming: 20 entries.
+[2026-11-20 05:29:41.703] [INF] [19] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| TMDB now_playing: 20 entries.
+[2026-11-20 05:29:41.704] [INF] [19] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| 40 unique candidates from TMDB.
+[2026-11-20 05:29:44.424] [WRN] [35] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| yt-dlp exit 1 for /Volumes/MySSD/Media/TrailersPool/Project Hail Mary (2026).mp4.
+[2026-11-20 05:29:44.474] [INF] [24] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| No YouTube trailer for Lilo & Scratch.
+[2026-11-20 05:29:51.919] [WRN] [28] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| yt-dlp exit 1 for /Volumes/MySSD/Media/TrailersPool/November 1963 (2026).mp4.
+[2026-11-20 05:29:51.919] [INF] [28] Jellyfin.Plugin.TrailerForge.ScheduledTasks.DownloadTrailersTask: |TrailerForge| Run complete: 0 downloaded across 3 candidates.
+[2026-11-20 05:29:51.919] [INF] [28] Emby.Server.Implementations.ScheduledTasks.TaskManager: Download TMDB Trailers (TrailerForge) "Completed" after 0 minute(s) and 10 seconds
+[2026-11-20 05:30:03.943] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:31:05.912] [INF] [35] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:32:07.922] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:33:08.022] [INF] [33] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:34:09.887] [INF] [28] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:35:09.945] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:35:38.254] [ERR] [25] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request. URL POST /Users/AuthenticateByName.
+System.ArgumentNullException: Value cannot be null. (Parameter 'request.App')
+   at System.ArgumentNullException.Throw(String paramName)
+   at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+   at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+   at System.ArgumentException.ThrowIfNullOrEmpty(String argument, String paramName)
+   at Emby.Server.Implementations.Session.SessionManager.AuthenticateNewSessionInternal(AuthenticationRequest request, Boolean enforcePassword)
+   at Jellyfin.Api.Controllers.UserController.AuthenticateUserByName(AuthenticateUserByName request)
+   at lambda_method6304(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Jellyfin.Api.Middleware.ServerStartupMessageMiddleware.Invoke(HttpContext httpContext, IServerApplicationHost serverApplicationHost, ILocalizationManager localizationManager)
+   at Jellyfin.Api.Middleware.WebSocketHandlerMiddleware.Invoke(HttpContext httpContext, IWebSocketManager webSocketManager)
+   at Jellyfin.Api.Middleware.IPBasedAccessValidationMiddleware.Invoke(HttpContext httpContext, INetworkManager networkManager)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.QueryStringDecodingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.ReDoc.ReDocMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.RobotsRedirectionMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Localization.RequestLocalizationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.ResponseTimeMiddleware.Invoke(HttpContext context, IServerConfigurationManager serverConfigurationManager)
+   at Jellyfin.Api.Middleware.ExceptionMiddleware.Invoke(HttpContext context)
+[2026-11-20 05:36:11.910] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:37:11.985] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:37:33.526] [INF] [3] Jellyfin.Api.Helpers.MediaInfoHelper: User policy for compare. EnablePlaybackRemuxing: true EnableVideoPlaybackTranscoding: true EnableAudioPlaybackTranscoding: true
+[2026-11-20 05:37:33.978] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: hover prime requested for Ebenezer (device default)
+[2026-11-20 05:37:33.979] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime already warm for Ebenezer (skip)
+[2026-11-20 05:38:13.963] [INF] [30] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:39:15.911] [INF] [15] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:40:18.037] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:41:19.945] [INF] [8] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h265/800000/null)
+[2026-11-20 05:41:29.717] [INF] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: /opt/homebrew/bin/ffmpeg -analyzeduration 200M -probesize 1G -f mov,mp4,m4a,3gp,3g2,mj2 -init_hw_device videotoolbox=vt -hwaccel videotoolbox -noautorotate -i file:"/Volumes/MySSD/Media/TrailersPool/Ebenezer (2026).mp4" -noautoscale -map_metadata -1 -map_chapters -1 -threads 5 -map 0:0 -map 0:1 -map -0:s -codec:v:0 h264_videotoolbox -prio_speed 1 -b:v 1800000 -qmin -1 -qmax -1 -force_key_frames:0 "expr:gte(t,n_forced*3)" -g:v:0 72 -keyint_min:v:0 72 -vf "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*a)\,1280)/2)*2:trunc(ow/a/2)*2,format=nv12" -codec:a:0 aac_at -ac 2 -aac_at_mode:a 2 -b:a 256000 -copyts -avoid_negative_ts disabled -max_muxing_queue_size 2048 -f hls -max_delay 5000000 -hls_time 3 -hls_segment_type mpegts -start_number 0 -hls_segment_filename "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/fd19e722f5c1101fa6443f0c98884b68%d.ts" -hls_playlist_type vod -hls_list_size 0 -y "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/fd19e722f5c1101fa6443f0c98884b68.m3u8"
+[2026-11-20 05:41:29.747] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Launched FFmpeg process
+[2026-11-20 05:41:29.747] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Waiting for the creation of /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/fd19e722f5c1101fa6443f0c98884b680.ts
+[2026-11-20 05:41:32.377] [DBG] [29] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: File /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/fd19e722f5c1101fa6443f0c98884b680.ts created or transcoding has finished
+[2026-11-20 05:41:32.377] [DBG] [29] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: StartFfMpeg() finished successfully
+[2026-11-20 05:41:32.586] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:41:32.778] [DBG] [29] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:41:32.896] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:41:33.126] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:41:33.285] [DBG] [22] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:41:33.400] [DBG] [22] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:41:41.508] [DBG] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Disposing stream resources
+[2026-11-20 05:41:41.509] [INF] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: FFmpeg exited with code 0
+[2026-11-20 05:41:41.509] [INF] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: PXcache: marked completed HLS VOD for reuse: /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/fd19e722f5c1101fa6443f0c98884b68.m3u8
+[2026-11-20 05:41:41.509] [INF] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: PXcache: prime profile captured for device pxtest
+[2026-11-20 05:42:20.028] [INF] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime pass generated 3 rendition(s) (h264/1800000/null)
+[2026-11-20 05:42:20.040] [INF] [3] Jellyfin.Server.PxPrimeHost: PXcache: priming All of a Sudden (43 segments)
+[2026-11-20 05:42:20.040] [INF] [26] Jellyfin.Server.PxPrimeHost: PXcache: priming Ebenezer (53 segments)
+[2026-11-20 05:42:20.041] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: KillTranscodingJob - JobId da69222417c143aabc754fa1d625522c PlaySessionId null. Killing transcoding
+[2026-11-20 05:42:20.041] [INF] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: /opt/homebrew/bin/ffmpeg -analyzeduration 200M -probesize 1G -f mov,mp4,m4a,3gp,3g2,mj2 -init_hw_device videotoolbox=vt -hwaccel videotoolbox -noautorotate -i file:"/Volumes/MySSD/Media/TrailersPool/All of a Sudden (2026).mp4" -noautoscale -map_metadata -1 -map_chapters -1 -threads 5 -map 0:0 -map 0:1 -map -0:s -codec:v:0 h264_videotoolbox -prio_speed 1 -b:v 1800000 -qmin -1 -qmax -1 -force_key_frames:0 "expr:gte(t,n_forced*3)" -g:v:0 72 -keyint_min:v:0 72 -vf "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*a)\,1280)/2)*2:trunc(ow/a/2)*2,format=nv12" -codec:a:0 aac_at -ac 2 -aac_at_mode:a 2 -b:a 256000 -copyts -avoid_negative_ts disabled -max_muxing_queue_size 2048 -f hls -max_delay 5000000 -hls_time 3 -hls_segment_type mpegts -start_number 0 -hls_segment_filename "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da3%d.ts" -hls_playlist_type vod -hls_list_size 0 -y "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da3.m3u8"
+[2026-11-20 05:42:20.069] [DBG] [36] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Launched FFmpeg process
+[2026-11-20 05:42:20.070] [DBG] [36] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Waiting for the creation of /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da30.ts
+[2026-11-20 05:42:20.071] [DBG] [23] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.071] [DBG] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.072] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=3
+[2026-11-20 05:42:20.073] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.073] [DBG] [17] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.073] [DBG] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.074] [DBG] [36] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.074] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.075] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.075] [DBG] [22] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.076] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.076] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.076] [DBG] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.077] [DBG] [23] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.078] [DBG] [36] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.078] [DBG] [41] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.078] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.078] [DBG] [23] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.079] [DBG] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.079] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.080] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.080] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.081] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.081] [DBG] [38] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.082] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.082] [DBG] [21] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.082] [DBG] [17] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.085] [DBG] [44] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.085] [DBG] [44] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.086] [DBG] [44] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.086] [DBG] [31] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.087] [DBG] [22] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.087] [DBG] [21] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.088] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.088] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.088] [DBG] [45] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.088] [DBG] [40] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=3
+[2026-11-20 05:42:20.090] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.090] [DBG] [44] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.090] [DBG] [17] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.090] [DBG] [17] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.092] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.092] [DBG] [20] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.092] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.093] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.094] [DBG] [44] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=3
+[2026-11-20 05:42:20.094] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.094] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.094] [DBG] [38] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.094] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Disposing stream resources
+[2026-11-20 05:42:20.094] [ERR] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: FFmpeg exited with code 254
+[2026-11-20 05:42:20.096] [DBG] [45] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=3
+[2026-11-20 05:42:20.096] [DBG] [40] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:20.096] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:20.096] [DBG] [38] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=0
+[2026-11-20 05:42:20.132] [INF] [42] Jellyfin.Server.PxPrimeHost: PXcache: prime completed for Ebenezer
+[2026-11-20 05:42:20.134] [INF] [20] Jellyfin.Server.PxPrimeHost: PXcache: priming Rose (2026) (38 segments)
+[2026-11-20 05:42:20.135] [DBG] [20] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: KillTranscodingJob - JobId 8692ed46a705431d892c077917ed42dd PlaySessionId null. Killing transcoding
+[2026-11-20 05:42:20.135] [INF] [20] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: /opt/homebrew/bin/ffmpeg -analyzeduration 200M -probesize 1G -f mov,mp4,m4a,3gp,3g2,mj2 -init_hw_device videotoolbox=vt -i file:"/Volumes/MySSD/Media/TrailersPool/Rose (2026).mp4" -map_metadata -1 -map_chapters -1 -threads 5 -map 0:0 -map 0:1 -map -0:s -codec:v:0 h264_videotoolbox -prio_speed 1 -b:v 1800000 -qmin -1 -qmax -1 -force_key_frames:0 "expr:gte(t,n_forced*3)" -g:v:0 72 -keyint_min:v:0 72 -vf "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*a)\,1280)/2)*2:trunc(ow/a/2)*2,format=yuv420p" -codec:a:0 aac_at -ac 2 -aac_at_mode:a 2 -b:a 256000 -copyts -avoid_negative_ts disabled -max_muxing_queue_size 2048 -f hls -max_delay 5000000 -hls_time 3 -hls_segment_type mpegts -start_number 0 -hls_segment_filename "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab263%d.ts" -hls_playlist_type vod -hls_list_size 0 -y "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab263.m3u8"
+[2026-11-20 05:42:20.163] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Launched FFmpeg process
+[2026-11-20 05:42:20.163] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Waiting for the creation of /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab2630.ts
+[2026-11-20 05:42:20.207] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: File /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da30.ts created or transcoding has finished
+[2026-11-20 05:42:20.208] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: KillTranscodingJob - JobId 8825b15045374055b5a4034176dd345f PlaySessionId null. Killing transcoding
+[2026-11-20 05:42:20.208] [INF] [3] MediaBrowser.Controller.MediaEncoding.TranscodingJob: Stopping ffmpeg process with q command for /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab263.m3u8
+[2026-11-20 05:42:20.208] [ERR] [34] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request: A task was canceled. URL GET /Videos/66400c2c-00b5-bded-dd18-e39af1f014ad/hls1/main/0.ts.
+[2026-11-20 05:42:20.208] [INF] [20] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: /opt/homebrew/bin/ffmpeg -analyzeduration 200M -probesize 1G -ss 00:00:06.000 -f mov,mp4,m4a,3gp,3g2,mj2 -init_hw_device videotoolbox=vt -i file:"/Volumes/MySSD/Media/TrailersPool/Rose (2026).mp4" -map_metadata -1 -map_chapters -1 -threads 5 -map 0:0 -map 0:1 -map -0:s -codec:v:0 h264_videotoolbox -prio_speed 1 -b:v 1800000 -qmin -1 -qmax -1 -force_key_frames:0 "expr:gte(t,n_forced*3)" -g:v:0 72 -keyint_min:v:0 72 -vf "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*a)\,1280)/2)*2:trunc(ow/a/2)*2,format=yuv420p" -codec:a:0 aac_at -ac 2 -aac_at_mode:a 2 -b:a 256000 -copyts -avoid_negative_ts disabled -max_muxing_queue_size 2048 -f hls -max_delay 5000000 -hls_time 3 -hls_segment_type mpegts -start_number 2 -hls_segment_filename "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab263%d.ts" -hls_playlist_type vod -hls_list_size 0 -y "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab263.m3u8"
+[2026-11-20 05:42:20.208] [DBG] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime segment failed: "InternalServerError" http://127.0.0.1:8097/Videos/66400c2c-00b5-bded-dd18-e39af1f014ad/hls1/main/0.ts?DeviceId=pxprime&MediaSourceId=66400c2c-00b5-bded-dd18-e39af1f014ad&VideoCodec=h264&AudioCodec=aac&VideoBitRate=1800000&runtimeTicks=0&actualSegmentLengthTicks=30000000
+[2026-11-20 05:42:20.208] [ERR] [42] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request. URL GET /Videos/d6202482-5172-92cd-4072-e323855e5b2f/hls1/main/0.ts.
+MediaBrowser.Common.FfmpegException: FFmpeg exited with code 254
+   at MediaBrowser.MediaEncoding.Transcoding.TranscodeManager.StartFfMpeg(StreamState state, String outputPath, String commandLineArguments, Guid userId, TranscodingJobType transcodingJobType, CancellationTokenSource cancellationTokenSource, String workingDirectory)
+   at Jellyfin.Api.Controllers.DynamicHlsController.GetDynamicSegment(StreamingRequestDto streamingRequest, Int32 segmentId)
+   at Jellyfin.Api.Controllers.DynamicHlsController.GetHlsVideoSegment(Guid itemId, String playlistId, Int32 segmentId, String container, Int64 runtimeTicks, Int64 actualSegmentLengthTicks, Nullable`1 static, String params, String tag, String deviceProfileId, String playSessionId, String segmentContainer, Nullable`1 segmentLength, Nullable`1 minSegments, String mediaSourceId, String deviceId, String audioCodec, Nullable`1 enableAutoStreamCopy, Nullable`1 allowVideoStreamCopy, Nullable`1 allowAudioStreamCopy, Nullable`1 audioSampleRate, Nullable`1 maxAudioBitDepth, Nullable`1 audioBitRate, Nullable`1 audioChannels, Nullable`1 maxAudioChannels, String profile, String level, Nullable`1 framerate, Nullable`1 maxFramerate, Nullable`1 copyTimestamps, Nullable`1 startTimeTicks, Nullable`1 width, Nullable`1 height, Nullable`1 maxWidth, Nullable`1 maxHeight, Nullable`1 videoBitRate, Nullable`1 subtitleStreamIndex, Nullable`1 subtitleMethod, Nullable`1 maxRefFrames, Nullable`1 maxVideoBitDepth, Nullable`1 requireAvc, Nullable`1 deInterlace, Nullable`1 requireNonAnamorphic, Nullable`1 transcodingMaxAudioChannels, Nullable`1 cpuCoreLimit, String liveStreamId, Nullable`1 enableMpegtsM2TsMode, String videoCodec, String subtitleCodec, String transcodeReasons, Nullable`1 audioStreamIndex, Nullable`1 videoStreamIndex, Nullable`1 context, Dictionary`2 streamOptions, Boolean enableAudioVbrEncoding, Boolean alwaysBurnInSubtitleWhenTranscoding)
+   at lambda_method1205(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Jellyfin.Api.Middleware.ServerStartupMessageMiddleware.Invoke(HttpContext httpContext, IServerApplicationHost serverApplicationHost, ILocalizationManager localizationManager)
+   at Jellyfin.Api.Middleware.WebSocketHandlerMiddleware.Invoke(HttpContext httpContext, IWebSocketManager webSocketManager)
+   at Jellyfin.Api.Middleware.IPBasedAccessValidationMiddleware.Invoke(HttpContext httpContext, INetworkManager networkManager)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.QueryStringDecodingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.ReDoc.ReDocMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.RobotsRedirectionMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Localization.RequestLocalizationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.ResponseTimeMiddleware.Invoke(HttpContext context, IServerConfigurationManager serverConfigurationManager)
+   at Jellyfin.Api.Middleware.ExceptionMiddleware.Invoke(HttpContext context)
+[2026-11-20 05:42:20.233] [DBG] [38] Jellyfin.Server.PxPrimeHost: PXcache: prime segment failed: "InternalServerError" http://127.0.0.1:8097/Videos/d6202482-5172-92cd-4072-e323855e5b2f/hls1/main/0.ts?DeviceId=pxprime&MediaSourceId=d6202482-5172-92cd-4072-e323855e5b2f&VideoCodec=h264&AudioCodec=aac&VideoBitRate=1800000&runtimeTicks=0&actualSegmentLengthTicks=30000000
+[2026-11-20 05:42:20.236] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Launched FFmpeg process
+[2026-11-20 05:42:20.236] [DBG] [6] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Waiting for the creation of /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab2632.ts
+[2026-11-20 05:42:20.970] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Disposing stream resources
+[2026-11-20 05:42:20.970] [INF] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: FFmpeg exited with code 0
+[2026-11-20 05:42:20.971] [INF] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: PXcache: marked completed HLS VOD for reuse: /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab263.m3u8
+[2026-11-20 05:42:20.971] [INF] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: PXcache: prime profile captured for device pxprime
+[2026-11-20 05:42:20.971] [INF] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: /opt/homebrew/bin/ffmpeg -analyzeduration 200M -probesize 1G -ss 00:00:09.000 -f mov,mp4,m4a,3gp,3g2,mj2 -init_hw_device videotoolbox=vt -hwaccel videotoolbox -noautorotate -i file:"/Volumes/MySSD/Media/TrailersPool/All of a Sudden (2026).mp4" -noautoscale -map_metadata -1 -map_chapters -1 -threads 5 -map 0:0 -map 0:1 -map -0:s -codec:v:0 h264_videotoolbox -prio_speed 1 -b:v 1800000 -qmin -1 -qmax -1 -force_key_frames:0 "expr:gte(t,n_forced*3)" -g:v:0 72 -keyint_min:v:0 72 -vf "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,scale=trunc(min(max(iw\,ih*a)\,1280)/2)*2:trunc(ow/a/2)*2,format=nv12" -codec:a:0 aac_at -ac 2 -aac_at_mode:a 2 -b:a 256000 -copyts -avoid_negative_ts disabled -max_muxing_queue_size 2048 -f hls -max_delay 5000000 -hls_time 3 -hls_segment_type mpegts -start_number 3 -hls_segment_filename "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da3%d.ts" -hls_playlist_type vod -hls_list_size 0 -y "/Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da3.m3u8"
+[2026-11-20 05:42:20.987] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: File /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/c4a700e84a322231a63ba60b01cab2632.ts created or transcoding has finished
+[2026-11-20 05:42:20.987] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: StartFfMpeg() finished successfully
+[2026-11-20 05:42:21.006] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Launched FFmpeg process
+[2026-11-20 05:42:21.006] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Waiting for the creation of /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da33.ts
+[2026-11-20 05:42:21.045] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: Disposing stream resources
+[2026-11-20 05:42:21.045] [ERR] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: FFmpeg exited with code 254
+[2026-11-20 05:42:21.235] [DBG] [38] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: File /Users/jake/src/jellyfin-nightly/instance/cache/transcodes/05468ac8d49601368658e89eb1cf1da33.ts created or transcoding has finished
+[2026-11-20 05:42:21.236] [ERR] [38] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request. URL GET /Videos/d6202482-5172-92cd-4072-e323855e5b2f/hls1/main/3.ts.
+MediaBrowser.Common.FfmpegException: FFmpeg exited with code 254
+   at MediaBrowser.MediaEncoding.Transcoding.TranscodeManager.StartFfMpeg(StreamState state, String outputPath, String commandLineArguments, Guid userId, TranscodingJobType transcodingJobType, CancellationTokenSource cancellationTokenSource, String workingDirectory)
+   at Jellyfin.Api.Controllers.DynamicHlsController.GetDynamicSegment(StreamingRequestDto streamingRequest, Int32 segmentId)
+   at Jellyfin.Api.Controllers.DynamicHlsController.GetHlsVideoSegment(Guid itemId, String playlistId, Int32 segmentId, String container, Int64 runtimeTicks, Int64 actualSegmentLengthTicks, Nullable`1 static, String params, String tag, String deviceProfileId, String playSessionId, String segmentContainer, Nullable`1 segmentLength, Nullable`1 minSegments, String mediaSourceId, String deviceId, String audioCodec, Nullable`1 enableAutoStreamCopy, Nullable`1 allowVideoStreamCopy, Nullable`1 allowAudioStreamCopy, Nullable`1 audioSampleRate, Nullable`1 maxAudioBitDepth, Nullable`1 audioBitRate, Nullable`1 audioChannels, Nullable`1 maxAudioChannels, String profile, String level, Nullable`1 framerate, Nullable`1 maxFramerate, Nullable`1 copyTimestamps, Nullable`1 startTimeTicks, Nullable`1 width, Nullable`1 height, Nullable`1 maxWidth, Nullable`1 maxHeight, Nullable`1 videoBitRate, Nullable`1 subtitleStreamIndex, Nullable`1 subtitleMethod, Nullable`1 maxRefFrames, Nullable`1 maxVideoBitDepth, Nullable`1 requireAvc, Nullable`1 deInterlace, Nullable`1 requireNonAnamorphic, Nullable`1 transcodingMaxAudioChannels, Nullable`1 cpuCoreLimit, String liveStreamId, Nullable`1 enableMpegtsM2TsMode, String videoCodec, String subtitleCodec, String transcodeReasons, Nullable`1 audioStreamIndex, Nullable`1 videoStreamIndex, Nullable`1 context, Dictionary`2 streamOptions, Boolean enableAudioVbrEncoding, Boolean alwaysBurnInSubtitleWhenTranscoding)
+   at lambda_method1205(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Jellyfin.Api.Middleware.ServerStartupMessageMiddleware.Invoke(HttpContext httpContext, IServerApplicationHost serverApplicationHost, ILocalizationManager localizationManager)
+   at Jellyfin.Api.Middleware.WebSocketHandlerMiddleware.Invoke(HttpContext httpContext, IWebSocketManager webSocketManager)
+   at Jellyfin.Api.Middleware.IPBasedAccessValidationMiddleware.Invoke(HttpContext httpContext, INetworkManager networkManager)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.QueryStringDecodingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.ReDoc.ReDocMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.RobotsRedirectionMiddleware.Invoke(HttpContext httpContext)
+   at Microsoft.AspNetCore.Localization.RequestLocalizationMiddleware.Invoke(HttpContext context)
+   at Jellyfin.Api.Middleware.ResponseTimeMiddleware.Invoke(HttpContext context, IServerConfigurationManager serverConfigurationManager)
+   at Jellyfin.Api.Middleware.ExceptionMiddleware.Invoke(HttpContext context)
+[2026-11-20 05:42:21.236] [DBG] [26] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:21.236] [DBG] [34] Jellyfin.Server.PxPrimeHost: PXcache: prime segment failed: "InternalServerError" http://127.0.0.1:8097/Videos/d6202482-5172-92cd-4072-e323855e5b2f/hls1/main/3.ts?DeviceId=pxprime&MediaSourceId=d6202482-5172-92cd-4072-e323855e5b2f&VideoCodec=h264&AudioCodec=aac&VideoBitRate=1800000&runtimeTicks=90000000&actualSegmentLengthTicks=30000000
+[2026-11-20 05:42:21.432] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=2
+[2026-11-20 05:42:21.433] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:21.569] [DBG] [42] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:21.670] [DBG] [34] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:21.878] [DBG] [3] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1
+[2026-11-20 05:42:22.004] [DBG] [44] MediaBrowser.MediaEncoding.Transcoding.TranscodeManager: OnTranscodeEndRequest job.ActiveRequestCount=1

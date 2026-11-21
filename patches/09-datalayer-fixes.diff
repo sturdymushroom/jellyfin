@@ -1,0 +1,153 @@
+diff --git a/Jellyfin.Server.Implementations/Item/BaseItemRepository.QueryBuilding.cs b/Jellyfin.Server.Implementations/Item/BaseItemRepository.QueryBuilding.cs
+index 0f8f8dc2dd..584e6627e9 100644
+--- a/Jellyfin.Server.Implementations/Item/BaseItemRepository.QueryBuilding.cs
++++ b/Jellyfin.Server.Implementations/Item/BaseItemRepository.QueryBuilding.cs
+@@ -27,7 +27,10 @@ public sealed partial class BaseItemRepository
+     public IQueryable<BaseItemEntity> PrepareItemQuery(JellyfinDbContext context, InternalItemsQuery filter)
+     {
+         IQueryable<BaseItemEntity> dbQuery = context.BaseItems.AsNoTracking();
+-        dbQuery = dbQuery.AsSingleQuery();
++
++        // Split queries keep the broad image/user-data/linked-child includes from
++        // producing one giant row cross-product per item list page.
++        dbQuery = dbQuery.AsSplitQuery();
+ 
+         return dbQuery;
+     }
+diff --git a/MediaBrowser.Controller/Entities/UserViewBuilder.cs b/MediaBrowser.Controller/Entities/UserViewBuilder.cs
+index f88759a5d8..f4d8d939fb 100644
+--- a/MediaBrowser.Controller/Entities/UserViewBuilder.cs
++++ b/MediaBrowser.Controller/Entities/UserViewBuilder.cs
+@@ -449,7 +449,29 @@ namespace MediaBrowser.Controller.Entities
+             IUserDataManager userDataManager,
+             ILibraryManager libraryManager)
+         {
+-            var filtered = items.Where(i => Filter(i, user, query, userDataManager, libraryManager));
++            // Resolve studio/genre id filters to names once per query instead of
++            // one library lookup per id per candidate item.
++            var studioNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (var id in query.StudioIds)
++            {
++                var studio = libraryManager.GetItemById(id);
++                if (studio is not null)
++                {
++                    studioNames.Add(studio.Name);
++                }
++            }
++
++            var genreNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
++            foreach (var id in query.GenreIds)
++            {
++                var genre = libraryManager.GetItemById(id);
++                if (genre is not null)
++                {
++                    genreNames.Add(genre.Name);
++                }
++            }
++
++            var filtered = items.Where(i => Filter(i, user, query, userDataManager, studioNames, genreNames));
+ 
+             if (query.IsPlayed.HasValue && user is not null)
+             {
+@@ -529,7 +551,8 @@ namespace MediaBrowser.Controller.Entities
+             User user,
+             InternalItemsQuery query,
+             IUserDataManager userDataManager,
+-            ILibraryManager libraryManager)
++            HashSet<string> studioNames,
++            HashSet<string> genreNames)
+         {
+             if (!string.IsNullOrEmpty(query.NameStartsWith)
+                 && !item.SortName.StartsWith(BaseItem.NormalizeSortNameFilter(query.NameStartsWith), StringComparison.InvariantCultureIgnoreCase)
+@@ -717,21 +740,13 @@ namespace MediaBrowser.Controller.Entities
+             }
+ 
+             // Apply studio filter
+-            if (query.StudioIds.Length > 0 && !query.StudioIds.Any(id =>
+-            {
+-                var studioItem = libraryManager.GetItemById(id);
+-                return studioItem is not null && item.Studios.Contains(studioItem.Name, StringComparison.OrdinalIgnoreCase);
+-            }))
++            if (query.StudioIds.Length > 0 && !studioNames.Overlaps(item.Studios))
+             {
+                 return false;
+             }
+ 
+             // Apply genre filter
+-            if (query.GenreIds.Count > 0 && !query.GenreIds.Any(id =>
+-            {
+-                var genreItem = libraryManager.GetItemById(id);
+-                return genreItem is not null && item.Genres.Contains(genreItem.Name, StringComparison.OrdinalIgnoreCase);
+-            }))
++            if (query.GenreIds.Count > 0 && !genreNames.Overlaps(item.Genres))
+             {
+                 return false;
+             }
+diff --git a/MediaBrowser.Controller/MediaEncoding/JobLogger.cs b/MediaBrowser.Controller/MediaEncoding/JobLogger.cs
+index 2702e3bc09..7d86fbdc4e 100644
+--- a/MediaBrowser.Controller/MediaEncoding/JobLogger.cs
++++ b/MediaBrowser.Controller/MediaEncoding/JobLogger.cs
+@@ -59,6 +59,8 @@ namespace MediaBrowser.Controller.MediaEncoding
+             }
+         }
+ 
++        private static readonly string[] ProgressMarkers = { "time=", "fps=", "speed=", "progress=end" };
++
+         private void ParseLogLine(string line, EncodingJobInfo state)
+         {
+             float? framerate = null;
+@@ -67,6 +69,23 @@ namespace MediaBrowser.Controller.MediaEncoding
+             long? bytesTranscoded = null;
+             int? bitRate = null;
+ 
++            // Progress lines are the only ones worth parsing; skip the noise
++            // (banner, headers, warnings) before any allocation-heavy work.
++            var isProgress = false;
++            foreach (var marker in ProgressMarkers)
++            {
++                if (line.Contains(marker, StringComparison.Ordinal))
++                {
++                    isProgress = true;
++                    break;
++                }
++            }
++
++            if (!isProgress)
++            {
++                return;
++            }
++
+             var parts = line.Split(' ');
+ 
+             var totalMs = state.RunTimeTicks.HasValue
+diff --git a/MediaBrowser.Controller/MediaEncoding/TranscodingJob.cs b/MediaBrowser.Controller/MediaEncoding/TranscodingJob.cs
+index 12600af384..cbb3cb253c 100644
+--- a/MediaBrowser.Controller/MediaEncoding/TranscodingJob.cs
++++ b/MediaBrowser.Controller/MediaEncoding/TranscodingJob.cs
+@@ -311,11 +311,23 @@ public sealed class TranscodingJob : IDisposable
+ 
+                     process!.StandardInput.WriteLine("q");
+ 
+-                    // Need to wait because killing is asynchronous.
+-                    if (!process.WaitForExit(5000))
++                    // Need to wait because killing is asynchronous. Keep the
++                    // soft-exit window short (block on a threadpool thread), then
++                    // make the hard kill a full-tree kill and reap it so the
++                    // Exited handler's exit-code read cannot race Dispose.
++                    if (!process.WaitForExit(2000))
+                     {
+                         _logger.LogInformation("Killing FFmpeg process for {Path}", Path);
+-                        process.Kill();
++                        try
++                        {
++                            process.Kill(entireProcessTree: true);
++                        }
++                        catch (InvalidOperationException)
++                        {
++                            // already gone
++                        }
++
++                        process.WaitForExit(1000);
+                     }
+                 }
+                 catch (InvalidOperationException)

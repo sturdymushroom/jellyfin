@@ -1,0 +1,138 @@
+--- a/MediaBrowser.MediaEncoding/Transcoding/TranscodeManager.cs
++++ b/MediaBrowser.MediaEncoding/Transcoding/TranscodeManager.cs
+@@ -707,10 +707,135 @@
+                 path + ".pxvod",
+                 runTimeTicks.ToString(CultureInfo.InvariantCulture));
+             _logger.LogInformation("PXcache: marked completed HLS VOD for reuse: {Path}", path);
++            PxEnforceCacheCap(path + ".pxvod");
+         }
+         catch (Exception ex)
+         {
+             _logger.LogDebug(ex, "PXcache: failed to mark completed VOD");
++        }
++    }
++
++    /// <summary>
++    /// PXcache: byte budget for preserved VODs. After each successful preserve,
++    /// oldest-preserved-first eviction keeps the transcode cache bounded.
++    /// Default 5 GB; override with the PXCACHE_MAX_GB environment variable
++    /// (0 disables eviction).
++    /// </summary>
++    private const long PxDefaultMaxCacheBytes = 5L * 1024 * 1024 * 1024;
++
++    private static long PxMaxCacheBytes()
++    {
++        var raw = Environment.GetEnvironmentVariable("PXCACHE_MAX_GB");
++        if (string.IsNullOrWhiteSpace(raw) || !long.TryParse(raw, out var gb) || gb < 0)
++        {
++            return PxDefaultMaxCacheBytes;
++        }
++
++        return gb * 1024L * 1024 * 1024;
++    }
++
++    private static long PxVodSize(string sidecarPath)
++    {
++        try
++        {
++            var baseName = sidecarPath.EndsWith(".pxvod", StringComparison.OrdinalIgnoreCase)
++                ? sidecarPath[..^6]
++                : sidecarPath;
++            var size = File.Exists(baseName) ? new FileInfo(baseName).Length : 0;
++            if (Directory.Exists(baseName))
++            {
++                foreach (var f in Directory.EnumerateFiles(baseName, "*", SearchOption.AllDirectories))
++                {
++                    size += new FileInfo(f).Length;
++                }
++            }
++
++            return size;
++        }
++        catch (Exception)
++        {
++            return 0;
++        }
++    }
++
++    private void PxEnforceCacheCap(string justPreserved)
++    {
++        try
++        {
++            var budget = PxMaxCacheBytes();
++            if (budget <= 0)
++            {
++                return;
++            }
++
++            var root = Path.GetDirectoryName(justPreserved);
++            if (string.IsNullOrEmpty(root) || !Directory.Exists(root))
++            {
++                return;
++            }
++
++            var sidecars = Directory.GetFiles(root, "*.pxvod", SearchOption.TopDirectoryOnly);
++            if (sidecars.Length <= 1)
++            {
++                return;
++            }
++
++            // Newest sidecar first; the just-preserved VOD is never an eviction target.
++            var order = (string[])sidecars.Clone();
++            var times = new DateTime[order.Length];
++            for (var i = 0; i < order.Length; i++)
++            {
++                times[i] = File.GetLastWriteTimeUtc(order[i]);
++            }
++
++            Array.Sort(times, order);
++            Array.Reverse(order);
++
++            long total = 0;
++            var evict = new List<string>();
++            foreach (var side in order)
++            {
++                var size = PxVodSize(side);
++                if (total + size > budget
++                    && !string.Equals(side, justPreserved, StringComparison.OrdinalIgnoreCase))
++                {
++                    evict.Add(side);
++                }
++                else
++                {
++                    total += size;
++                }
++            }
++
++            foreach (var side in evict)
++            {
++                try
++                {
++                    var baseName = side.EndsWith(".pxvod", StringComparison.OrdinalIgnoreCase)
++                        ? side[..^6]
++                        : side;
++                    if (File.Exists(baseName))
++                    {
++                        File.Delete(baseName);
++                    }
++
++                    if (Directory.Exists(baseName))
++                    {
++                        Directory.Delete(baseName, true);
++                    }
++
++                    File.Delete(side);
++                    _logger.LogInformation("PXcache: evicted oldest preserved VOD {Path}", baseName);
++                }
++                catch (Exception ex)
++                {
++                    _logger.LogDebug(ex, "PXcache: eviction failed for {Path}", side);
++                }
++            }
++        }
++        catch (Exception ex)
++        {
++            _logger.LogDebug(ex, "PXcache: cache cap enforcement failed");
+         }
+     }
+ 

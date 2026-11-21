@@ -1,0 +1,26 @@
+diff --git a/Jellyfin.Api/Controllers/DynamicHlsController.cs b/Jellyfin.Api/Controllers/DynamicHlsController.cs
+index 61695a8883..a20857865d 100644
+--- a/Jellyfin.Api/Controllers/DynamicHlsController.cs
++++ b/Jellyfin.Api/Controllers/DynamicHlsController.cs
+@@ -1498,10 +1498,18 @@ public class DynamicHlsController : BaseJellyfinApiController
+                 // PXcache: an in-place restart (seek/gap) invalidates a preserved VOD,
+                 // otherwise a truncated rewrite would be served on later replays.
+                 var pxSidecar = playlistPath + ".pxvod";
+-                if (System.IO.File.Exists(pxSidecar))
++                try
++                {
++                    if (System.IO.File.Exists(pxSidecar))
++                    {
++                        System.IO.File.Delete(pxSidecar);
++                        _logger.LogInformation("PXcache: invalidating preserved VOD for in-place rewrite: {Path}", playlistPath);
++                    }
++                }
++                catch (Exception pxEx)
+                 {
+-                    System.IO.File.Delete(pxSidecar);
+-                    _logger.LogInformation("PXcache: invalidating preserved VOD for in-place rewrite: {Path}", playlistPath);
++                    // The sidecar is best-effort: never fail playback start over it.
++                    _logger.LogWarning(pxEx, "PXcache: failed to invalidate preserved VOD {Path}", playlistPath);
+                 }
+ 
+                 // If the playlist doesn't already exist, startup ffmpeg
