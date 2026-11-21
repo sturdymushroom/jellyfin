@@ -586,6 +586,7 @@ namespace Emby.Server.Implementations
             serviceCollection.AddSingleton<ISimilarItemsManager, SimilarItemsManager>();
 
             serviceCollection.AddSingleton<ISearchManager, SearchManager>();
+            serviceCollection.AddSingleton<FuzzySearchService>();
             serviceCollection.AddSingleton<ISearchProvider, SqlSearchProvider>();
 
             serviceCollection.AddSingleton<IWebSocketManager, WebSocketManager>();
