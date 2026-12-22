@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using MediaBrowser.Common.Configuration;
 using MediaBrowser.Controller.Configuration;
 using MediaBrowser.Controller.Library;
-using MediaBrowser.Common.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Jellyfin.Server
@@ -70,8 +70,10 @@ namespace Jellyfin.Server
                             var parts = line.Split('|');
                             if (parts.Length >= 2)
                             {
-                                long.TryParse(parts[0], out ticks);
-                                long.TryParse(parts[1], out size);
+                                // Deliberate fire-and-forget parse: on a malformed field the
+                                // zero initialized earlier stands, and the sidecar still counts.
+                                _ = long.TryParse(parts[0], out ticks);
+                                _ = long.TryParse(parts[1], out size);
                             }
                         }
                     }

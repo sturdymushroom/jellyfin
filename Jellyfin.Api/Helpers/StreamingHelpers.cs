@@ -28,6 +28,12 @@ namespace Jellyfin.Api.Helpers;
 public static class StreamingHelpers
 {
     /// <summary>
+    /// PXcache: runtime limit under which transcode outputs are cache-stable.
+    /// Keep in sync with MediaBrowser.MediaEncoding TranscodeManager.PxShortItemMaxTicks.
+    /// </summary>
+    internal const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
+
+    /// <summary>
     /// Gets the current streaming state.
     /// </summary>
     /// <param name="streamingRequest">The <see cref="StreamingRequestDto"/>.</param>
@@ -396,18 +402,14 @@ public static class StreamingHelpers
     }
 
     /// <summary>
-    /// PXcache: runtime limit under which transcode outputs are cache-stable.
-    /// Keep in sync with MediaBrowser.MediaEncoding TranscodeManager.PxShortItemMaxTicks.
-    /// </summary>
-    internal const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
-
-    /// <summary>
     /// PXcache: coarse rendition fingerprint so different quality requests
     /// land in different cache slots instead of serving a mismatched rendition.
     /// Covers every request field that can change ffmpeg output; deliberately
     /// excludes StartTimeTicks (segment-level seeks inside a complete cached
     /// VOD are served from disk, so start position does not select the slot).
     /// </summary>
+    /// <param name="state">The stream state to fingerprint.</param>
+    /// <returns>The cache slot key string.</returns>
     internal static string PxRenditionKey(StreamState state)
     {
         var v = state.VideoRequest;

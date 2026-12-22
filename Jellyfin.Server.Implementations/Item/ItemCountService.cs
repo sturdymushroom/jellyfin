@@ -24,6 +24,21 @@ namespace Jellyfin.Server.Implementations.Item;
 /// </summary>
 public class ItemCountService : IItemCountService
 {
+    // PX mod: 30s TTL cache for GetCount/GetItemCounts. Both re-aggregate the
+    // full BaseItems table per call (audit items 7/8); library totals only
+    // change on scans, so a short-lived cache keyed by the serialized filter
+    // is exact and removes repeated GroupBy/Count scans on browse-heavy clients.
+    // Counts are cached as JSON strings so no caller-held instance is shared.
+    private const int PxCountsCacheTtlSeconds = 30;
+    private const int PxCountsCacheMaxEntries = 256;
+    private static readonly ConcurrentDictionary<string, (DateTime Expiry, int Count)> PxCountCache = new();
+    private static readonly ConcurrentDictionary<string, (DateTime Expiry, string CountsJson)> PxCountsCache = new();
+    private static readonly JsonSerializerOptions PxCountsJsonOptions = new()
+    {
+        ReferenceHandler = ReferenceHandler.IgnoreCycles,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    };
+
     private readonly IDbContextFactory<JellyfinDbContext> _dbProvider;
     private readonly IItemTypeLookup _itemTypeLookup;
     private readonly IItemQueryHelpers _queryHelpers;
@@ -43,21 +58,6 @@ public class ItemCountService : IItemCountService
         _itemTypeLookup = itemTypeLookup;
         _queryHelpers = queryHelpers;
     }
-
-    // PX mod: 30s TTL cache for GetCount/GetItemCounts. Both re-aggregate the
-    // full BaseItems table per call (audit items 7/8); library totals only
-    // change on scans, so a short-lived cache keyed by the serialized filter
-    // is exact and removes repeated GroupBy/Count scans on browse-heavy clients.
-    // Counts are cached as JSON strings so no caller-held instance is shared.
-    private const int PxCountsCacheTtlSeconds = 30;
-    private const int PxCountsCacheMaxEntries = 256;
-    private static readonly ConcurrentDictionary<string, (DateTime Expiry, int Count)> PxCountCache = new();
-    private static readonly ConcurrentDictionary<string, (DateTime Expiry, string CountsJson)> PxCountsCache = new();
-    private static readonly JsonSerializerOptions PxCountsJsonOptions = new()
-    {
-        ReferenceHandler = ReferenceHandler.IgnoreCycles,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-    };
 
     private static string PxCountsKey(InternalItemsQuery filter)
     {
@@ -79,7 +79,7 @@ public class ItemCountService : IItemCountService
         }
     }
 
-    private static void PxPruneCountsCache<TVal>(ConcurrentDictionary<string, (DateTime Expiry, TVal)> cache)
+    private static void PxPruneCountsCache<TVal>(ConcurrentDictionary<string, (DateTime Expiry, TVal Val)> cache)
     {
         if (cache.Count <= PxCountsCacheMaxEntries)
         {

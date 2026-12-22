@@ -33,6 +33,13 @@ namespace MediaBrowser.MediaEncoding.Transcoding;
 /// <inheritdoc cref="ITranscodeManager"/>
 public sealed class TranscodeManager : ITranscodeManager, IDisposable
 {
+    /// <summary>
+    /// PXcache: runtime limit under which completed HLS VODs are preserved for
+    /// replay. Keep in sync with Jellyfin.Api StreamingHelpers.PxShortItemMaxTicks.
+    /// </summary>
+    private const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
+    private const double PxDefaultMaxCacheGb = 5;
+
     private readonly ILoggerFactory _loggerFactory;
     private readonly ILogger<TranscodeManager> _logger;
     private readonly IFileSystem _fileSystem;
@@ -703,12 +710,6 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
         job.Dispose();
     }
 
-    /// <summary>
-    /// PXcache: runtime limit under which completed HLS VODs are preserved for
-    /// replay. Keep in sync with Jellyfin.Api StreamingHelpers.PxShortItemMaxTicks.
-    /// </summary>
-    private const long PxShortItemMaxTicks = 20 * 60 * TimeSpan.TicksPerSecond;
-
     private static long TryGetLength(string path)
     {
         try
@@ -752,8 +753,6 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
             return false;
         }
     }
-
-    private const double PxDefaultMaxCacheGb = 5;
 
     /// <summary>
     /// PXcache: byte budget for preserved-vod eviction. Default 5 GiB; override
