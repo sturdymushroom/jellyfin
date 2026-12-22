@@ -541,6 +541,7 @@ namespace MediaBrowser.Controller.Entities
                 // If it's an AggregateFolder, don't remove
                 // Collect replaced primaries for deferred deletion (after CreateItems)
                 var replacedPrimaries = new List<(Video OldPrimary, Video NewPrimary)>();
+                var capturedUserStates = new List<ReplacementUserDataPreservation.ReplacementUserDataSnapshot>();
 
                 // Build a set of paths that are alternate versions of valid children
                 // These items should not be deleted - they're managed by their primary video
@@ -598,6 +599,18 @@ namespace MediaBrowser.Controller.Entities
                         {
                             Logger.LogDebug("Removed item: {Path}", item.Path);
 
+                            // The file for this item is gone. If a new file for the same episode/movie
+                            // (same series+season+episode or same provider ids/production year) was
+                            // resolved in this refresh, CAPTURE its user data now; the copy onto the
+                            // replacement is applied after CreateItems (the UserData table references
+                            // BaseItems, so the row cannot be written while the item is virtual).
+                            capturedUserStates.AddRange(ReplacementUserDataPreservation.CaptureUserDataForReplacement(
+                                item,
+                                newItems,
+                                BaseItem.UserManager?.GetUsers() ?? [],
+                                BaseItem.UserDataManager!,
+                                Logger));
+
                             actuallyRemoved.Add(item);
                             item.SetParent(null);
                             LibraryManager.DeleteItem(item, new DeleteOptions { DeleteFileLocation = false }, this, false);
@@ -609,6 +622,9 @@ namespace MediaBrowser.Controller.Entities
                 {
                     LibraryManager.CreateItems(newItems, this, cancellationToken);
                 }
+
+                // Apply captured watched/resume state now that replacements exist in the DB.
+                ReplacementUserDataPreservation.ApplyCapturedUserData(capturedUserStates, BaseItem.UserDataManager!, Logger);
 
                 // Process deferred replaced-primary deletions now that new primaries exist in DB/cache.
                 // This avoids the premature promotion that would occur if DeleteItem ran before CreateItems.
