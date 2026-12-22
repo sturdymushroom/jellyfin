@@ -7,6 +7,7 @@ using Jellyfin.Data.Enums;
 using Jellyfin.Database.Implementations;
 using Jellyfin.Database.Implementations.Entities;
 using Jellyfin.Extensions;
+using Jellyfin.Server.Implementations.Item;
 using MediaBrowser.Controller.Dto;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Library;
@@ -23,10 +24,17 @@ namespace Emby.Server.Implementations.Library.Search;
 /// </summary>
 public class SearchManager : ISearchManager
 {
+    /// <summary>Number of exact results below which the fuzzy fallback kicks in.</summary>
+    private const int FuzzyFallbackThreshold = 10;
+
+    /// <summary>Scale factor mapping fuzzy 0-100 scores below the exact "contains" tier (50).</summary>
+    private const float FuzzyScoreScale = 0.4f;
+
     private readonly ILibraryManager _libraryManager;
     private readonly IUserManager _userManager;
     private readonly IDbContextFactory<JellyfinDbContext> _dbProvider;
     private readonly IItemQueryHelpers _queryHelpers;
+    private readonly FuzzySearchService _fuzzySearchService;
     private readonly ILogger<SearchManager> _logger;
     private IExternalSearchProvider[] _externalProviders = [];
     private IInternalSearchProvider[] _internalProviders = [];
@@ -38,18 +46,21 @@ public class SearchManager : ISearchManager
     /// <param name="userManager">The user manager.</param>
     /// <param name="dbProvider">The database context factory.</param>
     /// <param name="queryHelpers">The shared item query helpers.</param>
+    /// <param name="fuzzySearchService">The bounded fuzzy fallback scoring service.</param>
     /// <param name="logger">The logger.</param>
     public SearchManager(
         ILibraryManager libraryManager,
         IUserManager userManager,
         IDbContextFactory<JellyfinDbContext> dbProvider,
         IItemQueryHelpers queryHelpers,
+        FuzzySearchService fuzzySearchService,
         ILogger<SearchManager> logger)
     {
         _libraryManager = libraryManager;
         _userManager = userManager;
         _dbProvider = dbProvider;
         _queryHelpers = queryHelpers;
+        _fuzzySearchService = fuzzySearchService;
         _logger = logger;
     }
 
@@ -117,7 +128,56 @@ public class SearchManager : ISearchManager
             _logger.LogDebug("No results from external providers, using internal provider results");
         }
 
-        return await internalTask.ConfigureAwait(false);
+        var internalResults = await internalTask.ConfigureAwait(false);
+
+        // Bounded fuzzy fallback: when the exact/substring search produced fewer than
+        // FuzzyFallbackThreshold results for a term long enough to be meaningful, supplement
+        // them with typo-tolerant matches. Exact results always outrank fuzzy ones because the
+        // merged fuzzy scores are scaled down below the exact-search score tiers.
+        if (internalResults.Count < FuzzyFallbackThreshold && searchTerm.Length >= FuzzySearchService.MinSearchTermLength)
+        {
+            var fuzzyResults = await _fuzzySearchService.GetFuzzyResultsAsync(searchTerm, cancellationToken).ConfigureAwait(false);
+            internalResults = MergeFuzzyResults(internalResults, fuzzyResults);
+        }
+
+        return internalResults;
+    }
+
+    /// <summary>
+    /// Merges fuzzy results into the exact-search results. Fuzzy ids that already matched the
+    /// exact search are dropped (the exact result already covers them at its higher tier), and
+    /// every remaining fuzzy score is scaled from the 0-100 fuzzy scale down to below the
+    /// exact-search "contains match" tier (<see cref="FuzzyScoreScale"/>) so that exact matches
+    /// always sort before fuzzy ones. The merged list is re-sorted by score descending, with Id
+    /// as a deterministic tie-breaker.
+    /// </summary>
+    /// <param name="exactResults">Results from the exact/substring search, in provider order.</param>
+    /// <param name="fuzzyResults">Bounded fuzzy matches with their raw 0-100 scores.</param>
+    /// <returns>The merged, re-sorted result list; exact matches always precede fuzzy ones.</returns>
+    internal static IReadOnlyList<SearchResult> MergeFuzzyResults(
+        IReadOnlyList<SearchResult> exactResults,
+        IReadOnlyList<(Guid Id, float Score)> fuzzyResults)
+    {
+        if (fuzzyResults.Count == 0)
+        {
+            return exactResults;
+        }
+
+        var exactIds = exactResults.Select(r => r.ItemId).ToHashSet();
+        var merged = new List<SearchResult>(exactResults.Count + fuzzyResults.Count);
+        merged.AddRange(exactResults);
+        foreach (var (id, score) in fuzzyResults)
+        {
+            if (!exactIds.Contains(id))
+            {
+                merged.Add(new SearchResult(id, score * FuzzyScoreScale));
+            }
+        }
+
+        return merged
+            .OrderByDescending(r => r.Score)
+            .ThenBy(r => r.ItemId)
+            .ToList();
     }
 
     private async Task<IReadOnlyList<SearchResult>> FilterByUserAccessAsync(
