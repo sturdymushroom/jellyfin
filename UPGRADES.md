@@ -189,3 +189,67 @@ Deliberately NOT promoted (still true, unchanged by 12-21):
   the do13 swap (12-04 21:41, sections 1+3 above; verified in the live dll by
   utf16 literals "flat segment file"/"evicted" on 12-21). Earlier session
   notes claiming prod "still carries the r19-era flat-cap gap" are wrong.
+
+## 7. Promoted 12-22 ("r15" update): items 1-3 — keep-watched, fuzzy, full-scan avoidance
+Status: LIVE on prod :8096 (bench-verified on :8099 spare first; the campaign
+followed the standing law: fix + prove on spare 12.4, then final changes on
+the main server). Rollback = dll-backups-r15pre/ (old dlls + md5s-old.txt).
+
+Sources (file-level ports, none mergeable — feat branches ride the 13.0 base):
+- keep-watched-on-upgrade (b4810f3aaa, 7 files): BaseItem UserManager static +
+  ApplicationHost resolve + Folder.cs removal-loop hook +
+  NEW MediaBrowser.Controller/Entities/ReplacementUserDataPreservation.cs.
+  CHANGED FROM UPSTREAM: two-phase capture/apply. Upstream writes user data
+  before DeleteItem; on this SQLite schema that INSERT violates the
+  UserData->BaseItems FK (the replacement item is unpersisted until
+  LibraryManager.CreateItems after the removal loop) and rolls back. Fix:
+  CaptureUserDataForReplacement() snapshots in memory pre-delete;
+  ApplyCapturedUserData() persists post-CreateItems with per-snapshot
+  try/catch (a failed write logs an error, never kills the scan).
+- fuzzy search (56a17d9fc4): NEW Jellyfin.Server.Implementations/Item/
+  FuzzySearchService.cs + SearchManager fallback (exact < 10 results &&
+  term >= MinSearchTermLength, Levenshtein candidates, scores scaled 0.4
+  below the exact tier).
+- full-scan avoidance (7ea2828de3): FileRefresher movie-folder change no
+  longer schedules a whole-library scan.
+
+Commits (optimize-124z): c883e0f8c8 keep-watched + FK split,
+0f8fa9551c FileRefresher, a45d357a99 fuzzy, 1d22c16671 StyleCop cleanup of
+PXcache files, 13be1e1f63 UPGRADES. Fork mirror:
+https://github.com/sturdymushroom/jellyfin (user-ordered 12-21) — branches
+optimize-124z + the five feat/* pushed there for mod tracking.
+
+Deployed set = 6 dll md5-verified (== publish == bench):
+jellyfin daccebf2ee3af6312de7a8cb3455fd3e,
+Emby.Server.Implementations 88e9e564941c9a0586f39463004eec05,
+MediaBrowser.Controller 08591e245edb717f37b43217c8e3b8b5,
+Jellyfin.Server.Implementations 43f190a0130c62e2defc5f272bf8f4b7,
+MediaBrowser.MediaEncoding 74f4166bb2d84b51d37538404c2437e6,
+Jellyfin.Api 796841903710c0dee4b7ce81e596d384.
+(Skia.dll untouched — r14 dll stays.)
+
+Test evidence on the final committed tree: publish rc=0; RUDP 12/12,
+fuzzy 8/8, SvgSecurity 21/21, VideoToolbox 7/7 (VideoToolbox tests live in
+Jellyfin.Controller.Tests — filtering the wrong project returns an empty
+run, not a pass).
+
+Bench E2E (spare :8099, ApiKey auth — X-Emby-Token is the device path, 401):
+- mark played (debug-tf2) -> rename PXWatch (2020) [1080p].mkv ->
+  [2160p].mkv -> library refresh -> old item deleted, NEW item id, hook log
+  "Carried watched/resume state onto replacement PXWatch (user debug-tf2)",
+  PlayCount=1 + Played=True + LastPlayedDate carried.
+- fuzzy: /Search/Hints?SearchTerm=PXWach (typo) resolves the item.
+- FileRefresher runtime behavior NOT observable on this instance: the
+  realtime monitor emits zero events (no LibraryMonitor/FileRefresher log
+  lines ever, incl. after a live file touch) — port is source+deploy
+  verified; live behavioral claim scoped out.
+
+Promote (12-22 05:13 EST): idle-gated (0 sessions in 10 min, 0 running
+scheduled tasks, no Jellyfin ffmpeg children), dlls swapped via mv-backup
+(safe for the running process), kill -9 10791 -> launchd respawn pid 40928,
+health 200 ~3s, startup boot wipe line 05:13:28, /PXcache 200 loopback +
+403 LAN, /System/Info/Public id unchanged a83d9bff. Prod deps.json pins
+(Jellyfin.Api/12.0.0, Emby.Server.Implementations/12.0.0,
+Jellyfin.Server.Implementations/12.0.0, MediaBrowser.MediaEncoding/12.0.0,
+MediaBrowser.Controller/12.4.0.0) = identical to the bench's; bench boot
+proves binding before every promote.
