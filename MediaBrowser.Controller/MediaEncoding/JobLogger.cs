@@ -15,6 +15,9 @@ namespace MediaBrowser.Controller.MediaEncoding
     {
         private readonly ILogger _logger;
 
+        /// <summary>Progress marker prefixes scanned in ffmpeg log lines.</summary>
+        private static readonly string[] ProgressMarkers = { "time=", "fps=", "speed=", "progress=end" };
+
         public JobLogger(ILogger logger)
         {
             _logger = logger;
@@ -58,8 +61,6 @@ namespace MediaBrowser.Controller.MediaEncoding
                 _logger.LogError(ex, "Error reading ffmpeg log");
             }
         }
-
-        private static readonly string[] ProgressMarkers = { "time=", "fps=", "speed=", "progress=end" };
 
         private void ParseLogLine(string line, EncodingJobInfo state)
         {

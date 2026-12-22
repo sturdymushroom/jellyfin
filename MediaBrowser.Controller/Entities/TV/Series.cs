@@ -250,6 +250,8 @@ namespace MediaBrowser.Controller.Entities.TV
         /// i.e. the per-library flatten option is enabled and the series has
         /// exactly one season.
         /// </summary>
+        /// <param name="seasonCount">Number of direct seasons for this series.</param>
+        /// <returns>Whether the series should be rendered as a single flat season.</returns>
         public bool ShouldFlattenSingleSeason(int seasonCount)
         {
             return ShouldFlattenSingleSeason(seasonCount, LibraryManager.GetLibraryOptions(this).FlattenSingleSeasonShows);
@@ -259,6 +261,9 @@ namespace MediaBrowser.Controller.Entities.TV
         /// Pure decision for flattening a single-season series; separated so it can
         /// be unit-tested without an initialized library context.
         /// </summary>
+        /// <param name="seasonCount">Number of direct seasons for this series.</param>
+        /// <param name="flattenSingleSeasonShows">Per-library flatten option.</param>
+        /// <returns>Whether the series should be rendered as a single flat season.</returns>
         internal static bool ShouldFlattenSingleSeason(int seasonCount, bool flattenSingleSeasonShows)
         {
             return seasonCount == 1 && flattenSingleSeasonShows;
