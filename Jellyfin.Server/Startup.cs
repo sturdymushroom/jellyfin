@@ -25,6 +25,7 @@ using MediaBrowser.Controller.Extensions;
 using MediaBrowser.XbmcMetadata;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
@@ -150,6 +151,9 @@ namespace Jellyfin.Server
                 options.FallBackToParentUICultures = true;
             });
 
+            // PXcache: wipe the transcode cache at startup (TranscodeManager's
+            // ctor otherwise waits for the first transcode request).
+            services.AddHostedService<PxCacheBootWipe>();
             services.AddHostedService<RecordingsHost>();
             services.AddHostedService<AutoDiscoveryHost>();
             services.AddHostedService<NfoUserDataSaver>();
@@ -193,6 +197,44 @@ namespace Jellyfin.Server
                 mainApp.UseCors();
 
                 mainApp.UseRequestLocalization();
+
+                // PXcache admin surface (loopback-only): inventory JSON + cache panel.
+                mainApp.Map("/PXcache", sub =>
+                {
+                    sub.Map("/Inventory", inv => inv.Run(async context =>
+                    {
+                        var peer = context.Connection.RemoteIpAddress;
+                        if (peer is null || !System.Net.IPAddress.IsLoopback(peer.IsIPv4MappedToIPv6 ? peer.MapToIPv4() : peer))
+                        {
+                            context.Response.StatusCode = Microsoft.AspNetCore.Http.StatusCodes.Status403Forbidden;
+                            return;
+                        }
+
+                        context.Response.ContentType = "application/json; charset=utf-8";
+                        try
+                        {
+                            await context.Response.WriteAsync(
+                                PxCacheUi.BuildInventory(context.RequestServices),
+                                context.RequestAborted).ConfigureAwait(false);
+                        }
+                        catch (System.OperationCanceledException)
+                        {
+                        }
+                    }));
+
+                    sub.Run(async context =>
+                    {
+                        var peer = context.Connection.RemoteIpAddress;
+                        if (peer is null || !System.Net.IPAddress.IsLoopback(peer.IsIPv4MappedToIPv6 ? peer.MapToIPv4() : peer))
+                        {
+                            context.Response.StatusCode = Microsoft.AspNetCore.Http.StatusCodes.Status403Forbidden;
+                            return;
+                        }
+
+                        context.Response.ContentType = "text/html; charset=utf-8";
+                        await context.Response.WriteAsync(PxCacheUi.PanelHtml(), context.RequestAborted).ConfigureAwait(false);
+                    });
+                });
 
                 if (config.RequireHttps && _serverApplicationHost.ListenWithHttps)
                 {
