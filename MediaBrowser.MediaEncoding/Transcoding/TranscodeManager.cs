@@ -753,39 +753,138 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
         }
     }
 
-    private const long PxDefaultMaxCacheBytes = 5L * 1024 * 1024 * 1024;
+    private const double PxDefaultMaxCacheGb = 5;
 
+    /// <summary>
+    /// PXcache: byte budget for preserved-vod eviction. Default 5 GiB; override
+    /// with the PXCACHE_MAX_GB environment variable (fractional allowed, GiB
+    /// units; 0 disables eviction; unreadable or negative values fall back to
+    /// the default). Same contract as the nightly r19 unified parser.
+    /// </summary>
     private static long PxMaxCacheBytes()
     {
         var env = Environment.GetEnvironmentVariable("PXCACHE_MAX_GB");
-        if (!long.TryParse(env, out var gb) || gb <= 0)
+        double gb = PxDefaultMaxCacheGb;
+        if (!string.IsNullOrWhiteSpace(env))
         {
-            return PxDefaultMaxCacheBytes;
+            if (!double.TryParse(env, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsed) || parsed < 0)
+            {
+                parsed = PxDefaultMaxCacheGb;
+            }
+
+            gb = parsed;
         }
 
-        return gb * 1024L * 1024L * 1024L;
+        return (long)(gb * 1024L * 1024 * 1024);
     }
 
     private static long PxVodContentSize(string playlistPath)
     {
         var size = File.Exists(playlistPath) ? new FileInfo(playlistPath).Length : 0;
-        var dir = new DirectoryInfo(playlistPath[..^".m3u8".Length]);
-        if (dir.Exists)
+        foreach (var f in PxSegmentFilesFor(playlistPath))
         {
-            foreach (var f in dir.EnumerateFiles("*", SearchOption.AllDirectories))
+            try
             {
-                try
-                {
-                    size += f.Length;
-                }
-                catch
-                {
-                    // best-effort accounting
-                }
+                size += new FileInfo(f).Length;
+            }
+            catch
+            {
+                // best-effort accounting
             }
         }
 
         return size;
+    }
+
+    /// <summary>
+    /// PXcache: segment files belonging to a preserved-vod playlist. Flat upstream
+    /// layout stores segments as "&lt;key&gt;&lt;digits&gt;.ts" beside
+    /// "&lt;key&gt;.m3u8" (no directory), so the old directory walk matched
+    /// nothing and the byte cap missed multi-GB vods. Ownership of a digit-suffixed
+    /// sibling is resolved exactly like the boot wipe: progressive digit-stripped
+    /// suffix walk, first existing sidecar wins, so a sibling rendition
+    /// ("&lt;key&gt;5") never loses its segments to another key's eviction.
+    /// Legacy subdirectory layout ("&lt;key&gt;/") is honored for old trees.
+    /// </summary>
+    private static IEnumerable<string> PxSegmentFilesFor(string playlistPath)
+    {
+        var dir = Path.GetDirectoryName(playlistPath);
+        var key = playlistPath is null ? string.Empty : Path.GetFileNameWithoutExtension(playlistPath);
+        var segments = new List<string>();
+        if (string.IsNullOrEmpty(dir) || string.IsNullOrEmpty(key) || !Directory.Exists(dir))
+        {
+            return segments;
+        }
+
+        try
+        {
+            foreach (var file in Directory.EnumerateFiles(dir, key + "*", SearchOption.TopDirectoryOnly))
+            {
+                var stem = Path.GetFileNameWithoutExtension(file);
+                if (stem.Length == key.Length
+                    || file.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase)
+                    || stem.EndsWith(".pxvod", StringComparison.OrdinalIgnoreCase)
+                    || stem.Contains(".pxvod", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var tail = stem[key.Length..];
+                if (tail.Length == 0 || tail.Any(c => c < '0' || c > '9'))
+                {
+                    continue;
+                }
+
+                if (PxSegmentOwnedBy(stem, dir, key))
+                {
+                    segments.Add(file);
+                }
+            }
+
+            var segDir = Path.Combine(dir, key);
+            if (Directory.Exists(segDir))
+            {
+                segments.AddRange(Directory.EnumerateFiles(segDir, "*", SearchOption.AllDirectories));
+            }
+        }
+        catch
+        {
+            // best-effort accounting
+        }
+
+        return segments;
+    }
+
+    /// <summary>
+    /// PXcache: flat-sibling ownership — a segment stem's trailing digit run can
+    /// include rendition-key digits (hash keys end in hex), so resolve like the
+    /// boot wipe: progressive digit-stripped suffix walk, first existing sidecar
+    /// wins. No cut cap: a hash key can end in up to 32 decimal digits plus the
+    /// segment sequence.
+    /// </summary>
+    private static bool PxSegmentOwnedBy(string stem, string dir, string key)
+    {
+        var len = stem.Length;
+        for (var cut = 1; cut <= len; cut++)
+        {
+            if (stem[len - cut] < '0' || stem[len - cut] > '9')
+            {
+                break;
+            }
+
+            var ownerStem = stem[..(len - cut)];
+            if (string.Equals(ownerStem, key, StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            if (File.Exists(Path.Combine(dir, ownerStem + ".m3u8.pxvod")))
+            {
+                return false; // a longer sibling rendition claims it first
+            }
+        }
+
+        return false; // unresolved digits: no sidecar claim, not provably ours
     }
 
     private static long PxVodSize(string side)
@@ -804,20 +903,15 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
 
         var playlistPath = side[..^".pxvod".Length]; // "<name>.m3u8"
         var size = File.Exists(playlistPath) ? new FileInfo(playlistPath).Length : 0;
-        var segDir = playlistPath.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase) ? playlistPath[..^5] : playlistPath;
-        var dir = new DirectoryInfo(segDir);
-        if (dir.Exists)
+        foreach (var f in PxSegmentFilesFor(playlistPath))
         {
-            foreach (var f in dir.EnumerateFiles("*", SearchOption.AllDirectories))
+            try
             {
-                try
-                {
-                    size += f.Length;
-                }
-                catch
-                {
-                    // best-effort accounting
-                }
+                size += new FileInfo(f).Length;
+            }
+            catch
+            {
+                // best-effort accounting
             }
         }
 
@@ -873,6 +967,27 @@ public sealed class TranscodeManager : ITranscodeManager, IDisposable
                     if (Directory.Exists(segDir))
                     {
                         Directory.Delete(segDir, true);
+                    }
+
+                    // PXcache: flat upstream layout — segments are siblings of the
+                    // playlist ("<key><digits>.ts"), not a subdirectory. Without this
+                    // sweep eviction would orphan multi-GB segments until the boot wipe.
+                    var flatSegments = PxSegmentFilesFor(playlistPath).ToList();
+                    foreach (var flatSegment in flatSegments)
+                    {
+                        try
+                        {
+                            File.Delete(flatSegment);
+                        }
+                        catch
+                        {
+                            // best-effort accounting
+                        }
+                    }
+
+                    if (flatSegments.Count > 0)
+                    {
+                        _logger.LogInformation("PXcache: evicted {Segments} flat segment file(s) for {Playlist}", flatSegments.Count, Path.GetFileName(playlistPath));
                     }
 
                     total -= i.Size;

@@ -235,6 +235,51 @@ namespace MediaBrowser.Controller.Entities.TV
 
             SetSeasonQueryOptions(query, user);
 
+            var seasons = LibraryManager.GetItemList(query);
+
+            if (ShouldFlattenSingleSeason(seasons.Count))
+            {
+                return GetFlattenedEpisodes(user, options);
+            }
+
+            return seasons;
+        }
+
+        /// <summary>
+        /// Returns whether the season node should be skipped for this series,
+        /// i.e. the per-library flatten option is enabled and the series has
+        /// exactly one season.
+        /// </summary>
+        public bool ShouldFlattenSingleSeason(int seasonCount)
+        {
+            return ShouldFlattenSingleSeason(seasonCount, LibraryManager.GetLibraryOptions(this).FlattenSingleSeasonShows);
+        }
+
+        /// <summary>
+        /// Pure decision for flattening a single-season series; separated so it can
+        /// be unit-tested without an initialized library context.
+        /// </summary>
+        internal static bool ShouldFlattenSingleSeason(int seasonCount, bool flattenSingleSeasonShows)
+        {
+            return seasonCount == 1 && flattenSingleSeasonShows;
+        }
+
+        private IReadOnlyList<BaseItem> GetFlattenedEpisodes(User user, DtoOptions options)
+        {
+            var query = new InternalItemsQuery(user)
+            {
+                AncestorWithPresentationUniqueKey = null,
+                SeriesPresentationUniqueKey = GetUniqueSeriesKey(this),
+                IncludeItemTypes = new[] { BaseItemKind.Episode },
+                OrderBy = new[] { (ItemSortBy.SortName, SortOrder.Ascending) },
+                DtoOptions = options
+            };
+
+            if (user is not null && !user.DisplayMissingEpisodes)
+            {
+                query.IsMissing = false;
+            }
+
             return LibraryManager.GetItemList(query);
         }
 

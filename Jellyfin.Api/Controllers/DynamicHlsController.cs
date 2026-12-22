@@ -1465,6 +1465,14 @@ public class DynamicHlsController : BaseJellyfinApiController
             {
                 job = _transcodeManager.OnTranscodeBeginRequest(playlistPath, TranscodingJobType);
                 _logger.LogDebug("returning {0} [it exists]", segmentPath);
+                // PXcache replay evidence: the first segment of a completed
+                // preserved VOD is served from disk with zero ffmpeg spawns.
+                // One log line per replay (segment 0 only).
+                if (segmentId == 0 && System.IO.File.Exists(playlistPath + ".pxvod"))
+                {
+                    _logger.LogInformation("PXcache: replay hit (pxvod): {Path}", Path.GetFileName(playlistPath));
+                }
+
                 return await GetSegmentResult(state, playlistPath, segmentPath, segmentExtension, segmentId, job, cancellationToken).ConfigureAwait(false);
             }
 

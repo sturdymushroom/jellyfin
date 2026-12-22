@@ -354,15 +354,13 @@ public class TvShowsController : BaseJellyfinApiController
             return NotFound();
         }
 
-        var seasons = item.GetItemList(new InternalItemsQuery(user)
-        {
-            IsMissing = isMissing,
-            IsSpecialSeason = isSpecialSeason,
-            AdjacentTo = adjacentTo
-        });
-
         var dtoOptions = new DtoOptions { Fields = fields }
             .AddAdditionalDtoOptions(enableImages, enableUserData, imageTypeLimit, enableImageTypes);
+
+        // Route through the entity method so the per-library flatten-single-season
+        // option (LibraryOptions.FlattenSingleSeasonShows) applies here, matching
+        // how 13.0 serves /Shows/{id}/Seasons.
+        var seasons = item.GetSeasons(user, dtoOptions);
 
         var returnItems = _dtoService.GetBaseItemDtos(seasons, dtoOptions, user);
 

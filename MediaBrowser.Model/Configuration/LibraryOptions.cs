@@ -71,6 +71,14 @@ namespace MediaBrowser.Model.Configuration
 
         public bool EnableEmbeddedEpisodeInfos { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether single-season shows should be
+        /// flattened, i.e. their season node is skipped so episodes become direct
+        /// children of the series.
+        /// </summary>
+        [DefaultValue(false)]
+        public bool FlattenSingleSeasonShows { get; set; }
+
         public int AutomaticRefreshIntervalDays { get; set; }
 
         /// <summary>
